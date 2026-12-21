@@ -1,8 +1,5 @@
 /* Grounded window light. The screen does not move on its own. */
-#light-switch,.window-light,#light-switch .resume{display:none}
-#light-switch{position:absolute;z-index:2;right:3.3%;top:51%;width:42px;height:42px;border-radius:50%;border:1px solid #fff9;background:#171c1fa6;color:var(--white);place-items:center}
-#light-switch[aria-pressed=true] .stop{display:none}
-#light-switch[aria-pressed=true] .resume{display:block}
+.window-light{display:none}
 .window-light{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 @keyframes timber{
  0%,100%{transform:translateX(38%);opacity:.69}
@@ -15,7 +12,6 @@
  52%{transform:translateX(62%);opacity:1}
 }
 @media (prefers-reduced-motion:no-preference){
- html:is([data-motion=local],[data-motion=wide]) #light-switch{display:grid}
  html:is([data-motion=local],[data-motion=wide]) .window-light{display:block}
  .fire-track{animation:timber 11.4s cubic-bezier(.39,.12,.43,.89) infinite paused}
  .forest[data-alive] .fire-track{animation-play-state:running}
@@ -39,12 +35,6 @@
 }
 [data-takeover] #visit-steps:not(:focus-within) .step:nth-child(even){
  transform-origin:center 30%;scale:calc(1 - .069 * var(--cover))
-}
-@media (max-width:700px) and (orientation:portrait){
- #light-switch{right:4.7%;top:54%;width:40px;height:40px}
-}
-@media(max-height:500px)and(orientation:landscape){
- #light-switch{right:1.75%;top:42%;width:32px;height:32px}
 }
 /* Scene carriers. No independent scroll transform, clipping or fade
    belongs to a word, price, label, action or reading line. */
@@ -112,9 +102,8 @@ html[data-mouse] :is(.menu-sheet button,.menu-sheet a,.selected-questions a):hov
 html[data-mouse] :is(#main-nav a,#site-footer a,#site-footer button,.under,.brand,.see):hover{box-shadow:none}
 html[data-mouse] :is(.under,.adding button,.fold-row button,.selected-questions button):hover{text-decoration:underline;text-underline-offset:.17em}
 html[data-mouse] .under:hover{text-decoration-thickness:2px;text-underline-offset:.32em}
-html[data-mouse] :is(.brand,.menu-trigger,#light-switch):hover{filter:brightness(1.15);background-color:#ffffff20}
+html[data-mouse] :is(.brand,.menu-trigger):hover{filter:brightness(1.15);background-color:#ffffff20}
 html[data-mouse] :is(input,textarea,select):hover{outline:2px solid currentColor;outline-offset:1px}
-html[data-mouse] #light-switch:hover{background:#24201ddd}
 @media (prefers-reduced-motion:no-preference){
  html[data-motion=wide] :is(.courtyard .fir,.courtyard .shrub,.facade .tree,.facade .edge){
   transition:translate .46s cubic-bezier(.2,.6,.22,1),filter .32s
@@ -166,7 +155,7 @@ html[data-mouse] #light-switch:hover{background:#24201ddd}
  .occasion:active .etching{transform:scale(.91)}
 }
 @media print{
- #light-switch,.window-light{display:none!important}
+ .window-light{display:none!important}
  [data-flow]{--pass:0!important}
  [data-takeover] #visit-steps{position:static!important}
 }

@@ -1,7 +1,7 @@
 /* One cancellable controller for actual links and the existing in-page
    actions. Dialog history entries belong to store.ts, not to this module. */
 import {profile} from './ready'
-export function navigation(hold:(node:HTMLElement)=>number|null){
+export function navigation(hold:(node:HTMLElement)=>number|null,clearance:()=>number){
  const ac=new AbortController()
  const signal=ac.signal
  let frame=0,lastHash=location.hash
@@ -9,7 +9,7 @@ export function navigation(hold:(node:HTMLElement)=>number|null){
  const stop=()=>{cancelAnimationFrame(frame);frame=0;intended=null}
  const destination=(node:HTMLElement)=>Math.max(0,Math.min(
   document.documentElement.scrollHeight-innerHeight,
-  hold(node)??(node.getBoundingClientRect().top+scrollY-14)))
+  hold(node)??(node.getBoundingClientRect().top+scrollY-clearance())))
  function focus(node:HTMLElement){
   if(node.closest('[inert]'))return
   if(!node.hasAttribute('tabindex')&&!node.matches('input,button,select,a,textarea'))node.setAttribute('tabindex','-1')

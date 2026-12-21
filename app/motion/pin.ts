@@ -12,14 +12,14 @@ function ease(v:number){
 }
 const interval=(v:number,a:number,b:number)=>ease((v-a)/(b-a))
 const fixed=(n:number)=>String(Math.round(n*1000)/1000)
-export function attach(wrapper:HTMLElement):Held{
+export function attach(wrapper:HTMLElement,clearance:number):Held{
  const stage=wrapper.querySelector<HTMLElement>('.compare-stage')!
  const sections=view(stage,':scope > section')
  const [catalog,example,rates]=sections
  const [a,b,z]=sections.map(s=>Math.ceil(s.getBoundingClientRect().height))
  const stripe=example.querySelector<HTMLElement>('.example')!
  const shell=Math.max(a,z)+b
- const ledge=Math.max(14,Math.min(90,Math.round((innerHeight-shell)/2)))
+ const ledge=Math.max(clearance,Math.min(90,Math.round((innerHeight-shell)/2)))
  const start=wrapper.getBoundingClientRect().top+scrollY-ledge
  const cards=view(catalog,'.bath-card'),rows=view(rates,'.rate')
  const units=view(stripe,'dl>div')

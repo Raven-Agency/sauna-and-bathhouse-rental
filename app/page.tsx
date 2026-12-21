@@ -5,7 +5,6 @@ import {Add,AreaLink,Channels,Fold,MenuLayer,NavMenu,Occasion,Pick,View,Zones} f
 import {GalleryLayer} from './Gallery'
 import {Inquiry,Messaging} from './Request'
 
-import {LightSwitch} from './motion/EveningLight'
 
 function Header(){
  return <header id="site-header">
@@ -20,7 +19,7 @@ function Header(){
 function Hero(){
  return <>
  <section id="hero" aria-labelledby="hero-heading">
-  <Landscape/><Header/><LightSwitch/>
+  <Landscape/><Header/>
   <div className="hero-copy"><h1 id="hero-heading"><Art art="headline" alt={project.heading} sizes="(max-width:700px) 72vw, 31vw" early/></h1>
    <p>{project.tagline}</p>
    <a className="pill light" href="#baths" id="choose-bath">Выбрать баню <Arrow/></a>

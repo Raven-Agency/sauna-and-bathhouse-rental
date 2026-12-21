@@ -6,6 +6,7 @@ import {camera,openForest} from './forest'
 import {scenery} from './land'
 import {feedback} from './feedback'
 import {embers} from './embers'
+import {dockHeader} from './header'
 import {passage} from './passage'
 import {navigation} from './navigation'
 import type {Held} from './pin'
@@ -24,9 +25,10 @@ function run(intro:boolean){
  let stopCamera:(()=>void)|undefined,stopFeedback:(()=>void)|undefined
  let attach:typeof import('./pin').attach|undefined
  let fetching=false,failed=false
+ const rail=dockHeader()
  const stopLight=embers()
  const readingPath=passage()
- const nav=navigation(target=>held?.at(target)??readingPath.at(target))
+ const nav=navigation(target=>held?.at(target)??readingPath.at(target),rail.clearance)
  const cut=intro&&!profile().reduced?openForest(profile().desktop):()=>{}
  const frame=()=>{
   paint=0
@@ -54,11 +56,11 @@ function run(intro:boolean){
   const heights=parts.map(node=>node.offsetHeight)
   const maxH=Math.max(heights[0],heights[2])+heights[1]
   const height=Math.min(innerHeight,window.visualViewport?.height||innerHeight)
-  const fits=height>=680&&height>maxH+30&&
+  const fits=height>=680&&height>maxH+rail.clearance()&&
    !!host.querySelector('.bath-card')&&!!host.querySelector('.example')&&!!host.querySelector('.rate')
   const allowed=wide&&'inert' in HTMLElement.prototype&&CSS.supports('position','sticky')&&!readMode&&fits&&!host.querySelector('.fold-row')&&!failed
   const available=allowed&&[...host.querySelectorAll<HTMLElement>('.facade')].every(sceneReady)
-  const sig=[available,mode,host.querySelectorAll('.bath-card,.rate,.example').length,innerWidth,innerHeight,Math.round(height),...heights,Math.round(host.getBoundingClientRect().top+scrollY)].join(':')
+  const sig=[available,mode,host.querySelectorAll('.bath-card,.rate,.example').length,innerWidth,innerHeight,Math.round(height),rail.clearance(),...heights,Math.round(host.getBoundingClientRect().top+scrollY)].join(':')
   if(available&&!attach&&!fetching){
    fetching=true
    import('./pin').then(m=>{attach=m.attach;refresh()}).catch(()=>{
@@ -82,7 +84,7 @@ function run(intro:boolean){
    held?.dispose();held=undefined
    if(available&&attach){
     try{
-     held=attach(host)
+     held=attach(host,rail.clearance())
      host.dataset.runtime='decoded_or_ready'
     }catch{
      failed=true;host.dataset.runtime='fallback_ready'
@@ -93,11 +95,11 @@ function run(intro:boolean){
    signature=sig
    if(!nav.busy()&&(wasHeld||held)){
     if(oldBottom<=0)scrollBy(0,host.getBoundingClientRect().bottom-oldBottom)
-    else if(reading&&inside)scrollTo(0,held?.at(reading)??(reading.getBoundingClientRect().top+scrollY-14))
+    else if(reading&&inside)scrollTo(0,held?.at(reading)??(reading.getBoundingClientRect().top+scrollY-rail.clearance()))
     else if(direct&&host.contains(direct)&&reading===direct)nav.hash()
    }
   }
-  readingPath.measure(wide,!!held,reduced,readMode)
+  readingPath.measure(wide,!!held,reduced,readMode,rail.clearance())
   if(!reduced){local=scenery(wide,!!held);local.show()}
   held?.paint()
  }
@@ -156,7 +158,7 @@ function run(intro:boolean){
  if(location.hash)nav.hash()
  return ()=>{
   stopped=true;ac.abort();cut();stopLower();size.disconnect();nav.dispose()
-  stopLight();content.disconnect();readingPath.dispose()
+  rail.dispose();stopLight();content.disconnect();readingPath.dispose()
   cancelAnimationFrame(updating);cancelAnimationFrame(paint)
   stopFeedback?.();stopCamera?.();local?.dispose();held?.dispose()
   delete d.dataset.motion;delete d.dataset.mouse

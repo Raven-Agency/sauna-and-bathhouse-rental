@@ -81,7 +81,7 @@ export function passage(){
   stage.style.removeProperty('--cover')
   stage.style.removeProperty('--ledge')
  }
- function measure(desktop:boolean,held:boolean,reduced:boolean,readMode:boolean){
+ function measure(desktop:boolean,held:boolean,reduced:boolean,readMode:boolean,clearance:number){
   dispose()
   if(reduced)return
   const h=Math.min(innerHeight,window.visualViewport?.height||innerHeight)
@@ -91,7 +91,7 @@ export function passage(){
    pair<h-40&&CSS.supports('position','sticky')&&!stage.querySelector('.fold-row')&&
    !steps.querySelector('button,a,input,select,textarea,summary')){
    stageY=stage.getBoundingClientRect().top+scrollY
-   ledge=Math.round(Math.max(28,Math.min(headroom*.15,intro*.22,84)))
+   ledge=Math.round(Math.max(clearance,Math.min(headroom*.15,intro*.22,84)))
    start=stageY-ledge
    dist=intro
    hold=true

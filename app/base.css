@@ -7,7 +7,7 @@
  --ui:clamp(13px,.95vw,18px);--sub:clamp(16px,1.23vw,24px);
 }
 *{box-sizing:border-box}
-html{font-family:var(--body),Arial,sans-serif;font-size:var(--copy);font-weight:400;background:var(--paper);color:var(--text);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:14px}
+html{font-family:var(--body),Arial,sans-serif;font-size:var(--copy);font-weight:400;background:var(--paper);color:var(--text);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:var(--header-clearance,14px)}
 body{margin:0;line-height:1.4;letter-spacing:-.018em;font-synthesis:none;overflow-wrap:anywhere}
 h1,h2,h3,p,dl,dd,figure,blockquote{margin:0;padding:0}
 h1,h2,h3{font-family:var(--display),Arial,sans-serif;line-height:1.05;font-weight:400;letter-spacing:-.048em;text-wrap:balance;color:var(--heading)}
@@ -59,6 +59,13 @@ small,.note{font-size:var(--small);line-height:1.4;color:var(--muted);display:bl
 /* First screen: the top rail and copy are never inside moving planes. */
 #hero{position:relative;isolation:isolate;width:100%;height:min(59.1vw,100svh);background:#25303b;overflow:hidden;border-radius:0 0 2.2vw 2.2vw}
 #site-header{position:absolute;inset:3.1% 2.6% auto;display:flex;align-items:center;justify-content:space-between;gap:1.75vw;font-size:var(--ui);line-height:1.2}
+/* Keep the original rail in its hero position until it reaches the top.
+   Only the docked state needs a backdrop over the light page sections. */
+@media screen{
+ #hero:has(#site-header[data-docked]){z-index:5}
+ #site-header[data-docked]{position:fixed;top:6px;z-index:1}
+ #site-header[data-docked]::before{content:"";position:fixed;inset:0 0 auto;height:calc(var(--header-clearance) - 6px);z-index:-1;background:var(--coal);pointer-events:none}
+}
 .brand{display:flex;width:clamp(94px,7.85vw,158px);align-items:center;min-height:42px}
 .brand .placement{width:100%}
 #main-nav{display:flex;justify-content:space-between;align-items:center;gap:clamp(10px,1.68vw,35px);margin-inline:auto;padding-inline:1.8vw;border:1px solid #ffffff4d;border-radius:999px;background:#1f272c35}
