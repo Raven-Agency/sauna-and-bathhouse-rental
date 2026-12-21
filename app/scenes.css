@@ -12,6 +12,19 @@
 .shadow{background:radial-gradient(ellipse at center,#070503d9,#100a0591 48%,transparent 73%)}
 .pool{inset:auto 0 -12%;height:26%;background:radial-gradient(ellipse at center,#a868385e,transparent 71%)}
 .forest{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#41515f 0%,#8a949f 25%,#202625 50%,#101514 90%)}
+/* The decorative photograph planes have fixed paint bands. Animated
+   transforms never let a hazy tree draw over a darker, nearer trunk. */
+.forest>.sky{z-index:0}
+.forest>.valley{z-index:1}
+.forest>.mist{z-index:2}
+.forest>.ridge{z-index:3}
+.forest>:is(.stand,.right-copse){z-index:4}
+.forest>:is(.spruce,.pine,.right-sapling){z-index:5}
+.forest>.stone{z-index:6}
+.forest>.poster{z-index:7}
+.forest>.hero-house{z-index:8}
+.forest>:is(.boulder,.brush){z-index:9}
+.forest>.shelter{z-index:10;pointer-events:none}
 .forest .sky{inset:-1.5% -1% 41%;opacity:.94}
 .forest .sky img{object-position:center 42%}
 .forest .valley{inset:4% -4% 4%;mask-image:linear-gradient(transparent 8%,#000 29%,#000 69%,transparent 98%)}
@@ -21,6 +34,10 @@
 .forest .spruce{width:24%;left:-5.5%;bottom:35.5%}
 .forest .stand{width:16.5%;left:10%;bottom:37.5%}
 .forest .pine{width:19%;right:-4.7%;bottom:36.5%}
+.forest .right-copse{width:17%;right:-.4%;bottom:39.5%}
+.forest .right-copse img{filter:brightness(1.37) saturate(.64)}
+.forest .right-sapling{width:15%;right:-5.5%;bottom:35.5%}
+.forest .right-sapling img{filter:brightness(.77)}
 .forest .stone{inset:54% -2% -2%;mask-image:linear-gradient(transparent 1%,black 34%)}
 .forest .stone img{object-position:center 51%;filter:brightness(.88)}
 .forest .poster{top:10.4%;width:92%;left:5.1%}

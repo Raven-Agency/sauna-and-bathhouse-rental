@@ -204,10 +204,11 @@ html[data-mouse] :is(input,textarea,select):hover{outline:2px solid currentColor
    radial-gradient(ellipse 16% 12% at 77% 47%,#cedbe594,transparent);
   animation:high-bank 19s -4.8s ease-in-out infinite var(--wind)
  }
- html[data-motion=wide] .forest :is(.spruce,.pine) img{
+ html[data-motion=wide] .forest :is(.spruce,.pine,.right-sapling) img{
   transform-origin:50% 95%;animation:windward 9s -2s ease-in-out infinite var(--wind)
  }
  html[data-motion=wide] .forest .pine img{animation-delay:-.7s;animation-duration:8.2s}
+ html[data-motion=wide] .forest .right-sapling img{animation-delay:-3.2s;animation-duration:10.1s}
  html[data-motion] .hero-house .pool{animation:terrace 11.4s ease-in-out infinite var(--wind)}
  html[data-motion=local] .forest .mist::after{content:none}
  html[data-motion=local] .forest .mist::before{animation-duration:12s}

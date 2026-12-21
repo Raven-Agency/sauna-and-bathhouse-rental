@@ -9,7 +9,7 @@ export function Art({art,slot,role='',sizes='100vw',alt='',early=false,priority=
  const dimensions=artSizes[art]
  if(!dimensions)return <span className="art-missing">Изображение уточняется</span>
  return <span data-object={slot??art} className={'placement '+role+(support?' supported':'')}>
-  <span className="object" data-plane={art}>
+  <span className="object" data-plane={slot??art}>
    {support&&<><span className="pool" data-effect="bounce"/><span className="shadow" data-effect="contact"/></>}
    <Image src={'/art/'+(art==='poster'?'poster-type':art)+(vector?'.svg':efficient.includes(art)?'.avif':'.webp')} width={dimensions[0]} height={dimensions[1]} alt={alt} sizes={sizes}
    unoptimized={dimensions.length===2} preload={priority} fetchPriority={priority?'high':undefined} loading={priority?undefined:early?'eager':'lazy'} draggable={false}/>
@@ -27,7 +27,9 @@ export function Landscape(){
   <span className="mist" data-plane="mist"/>
   <Art art="ridge" role="ridge" sizes={full} early/>
   <Art art="stand" role="stand" sizes={inward} early/>
+  <Art art="stand" slot="right-copse" role="right-copse" sizes="(max-width: 700px) 27vw, 23vw" early/>
   <Art art="pine" role="pine" sizes={inward} early/>
+  <Art art="spruce" slot="right-sapling" role="right-sapling" sizes="(max-width: 700px) 25vw, 20vw" early/>
   <Art art="spruce" role="spruce" sizes={inward} early/>
   <Art art="stone" role="stone cover" sizes={full} priority/>
   <Art art="poster" role="poster" sizes="92vw" early/>

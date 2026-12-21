@@ -8,8 +8,8 @@ const round=(p:number)=>Math.round(p*1000)/1000
 // Each action has a specific carrier, a visible point of arrival and a
 // measured reading stop. Only the landscape and foreground have exits.
 const score=[
- ['distant','.forest :is(.sky,.valley,.ridge,.stone) .object',.05,.44],
- ['near','.forest :is(.spruce,.stand,.pine,.boulder,.brush) .object',.23,.66],
+ ['distant','.forest :is(.sky,.valley,.ridge,.stone,.stand,.right-copse) .object',.05,.44],
+ ['near','.forest :is(.spruce,.pine,.right-sapling,.boulder,.brush) .object',.23,.66],
  ['mist','.forest .mist',.07,.52],
  ['court','.courtyard',.01,.31],['depth','.courtyard .cover,.facade .cover,.facade .far',.02,.37],
  ['highlight','.highlight',.015,.15],

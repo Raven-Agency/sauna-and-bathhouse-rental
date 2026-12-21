@@ -76,8 +76,6 @@ small,.note{font-size:var(--small);line-height:1.4;color:var(--muted);display:bl
 .hero-copy h1{width:30.3vw;line-height:0}
 .hero-copy p{font-size:clamp(14px,1.03vw,20px);line-height:1.32;margin-top:1vw;max-width:18em;letter-spacing:-.018em;text-wrap:balance}
 #choose-bath{position:absolute;bottom:0;--h:clamp(42px,3.15vw,64px);font-size:clamp(14px,1.03vw,20px);padding-block:.37em;gap:1.65vw;padding-left:1.9vw}
-.demo-caption{position:absolute;display:flex;align-items:center;gap:.8em;bottom:26%;right:4.1%;font-size:var(--small);line-height:1.4;text-shadow:0 1px 3px #111}
-.demo-caption .icon{width:2.55em;height:2.55em;stroke-width:1.2}
 #visit-types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:absolute;inset:81% 5.32% 1.65%;gap:.85vw}
 .occasion{position:relative;display:grid;grid-template-columns:auto 1fr;gap:1.15vw;align-content:center;align-items:center;padding:1.4vw 3.2vw 1.5vw 1.4vw;background:linear-gradient(112deg,rgba(43,42,40,.93),rgba(40,40,40,.84));border:1px solid #ffffff38;border-radius:var(--radius);backdrop-filter:blur(9px)}
 :where(html[data-mouse]) .occasion:hover{background:#383633;border-color:#ebe6db}

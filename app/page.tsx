@@ -24,7 +24,6 @@ function Hero(){
    <p>{project.tagline}</p>
    <a className="pill light" href="#baths" id="choose-bath">Выбрать баню <Arrow/></a>
   </div>
-  <span className="demo-caption"><Icon id="note"/> <span>Демонстрация.<br/>Бронь не оформляется</span></span>
   <div id="visit-types" role="group" aria-label="Выберите повод">
    {occasions.slice(0,slots.occasions).map(o=><Occasion key={o.id} target={o.target}>
     <Icon id={o.icon} className="etching"/><span><strong>{o.title}</strong><small>{o.sub}</small></span><Arrow straight/>

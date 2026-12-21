@@ -26,10 +26,11 @@
  .forest .spruce{width:29%;left:-6%}
  .forest .pine{width:22%;bottom:32%}
  .forest .stand{bottom:36%}
+ .forest .right-copse{width:20%;bottom:36%}
+ .forest .right-sapling{width:18%;bottom:32%}
  .hero-copy{top:44.2%;bottom:24%}
  .hero-copy h1{width:33vw}
  .hero-copy p{font-size:14px;max-width:18em}
- .demo-caption{bottom:25%}
  #visit-types{inset-inline:var(--edge);top:79.4%;gap:1vw}
  .occasion{padding:1.1vw 1.3vw 2.7vw 1.35vw;gap:1.1vw;align-content:center}
  .occasion .arrow{bottom:8%;right:5.5%;width:24px;height:24px}
@@ -93,7 +94,6 @@
  .forest .poster{width:88%;left:6%;top:12%}
  #visit-types{top:80%}
  .occasion small{margin-top:.3em}
- .demo-caption{bottom:23%}
 }
 @media(max-width:930px){
  #site-header{inset-inline:4%}
@@ -127,6 +127,8 @@
  .forest .spruce{width:31%;bottom:44%}
  .forest .stand{bottom:47%}
  .forest .pine{width:25%;bottom:44%}
+ .forest .right-copse{width:23%;bottom:47%}
+ .forest .right-sapling{width:20%;bottom:44%}
  .forest .valley{inset:-1% -19% 23%}
  .forest .stone{inset:37% -9% -3%}
  .hero-house{width:75%;left:22%;bottom:43%}
@@ -134,7 +136,6 @@
  .hero-copy{top:37.5%;bottom:32%}
  .hero-copy h1{width:36.5vw}
  .hero-copy p{max-width:17em;margin-top:1.5vw}
- .demo-caption{bottom:33%}
  #visit-types{grid-template-columns:1fr 1fr;top:71%;bottom:2.1%;gap:1.45vw}
  .occasion{gap:2vw;padding:1.5vw 6vw 1.5vw 2vw}
  .etching{width:6.7vw;height:6.7vw}
@@ -165,6 +166,8 @@
  .forest .spruce{width:32%;left:-10%;bottom:62.5%}
  .forest .stand{width:21%;bottom:66%;left:9%}
  .forest .pine{width:26%;right:-9%;bottom:63%}
+ .forest .right-copse{width:27%;bottom:69%;right:1.6%}
+ .forest .right-sapling{width:23%;bottom:68.2%;right:-2.2%}
  .forest .ridge{bottom:65%}
  .forest .stone{inset:25% -12% -3%;mask-image:linear-gradient(transparent,black 16%)}
  .forest .poster{width:93%;left:4%;top:12.5%}
@@ -176,8 +179,6 @@
  .hero-copy h1{width:min(70vw,34svh)}
  .hero-copy p{font-size:clamp(13px,3.55vw,16px);line-height:1.24;max-width:17em;margin-top:1.45svh}
  #choose-bath{--h:43px;gap:10px;font-size:14px;padding-left:17px}
- .demo-caption{font-size:11.5px;line-height:1.28;right:var(--edge);bottom:31%;max-width:41%}
- .demo-caption .icon{width:24px;height:24px}
  #visit-types{grid-template-columns:1fr 1fr;inset:73% 4% 2%;gap:8px}
  .occasion{display:flex;align-items:center;padding:11px 8px;gap:9px}
  .occasion .arrow{right:7px;bottom:7px;width:18px;height:18px}
@@ -285,8 +286,6 @@
  .occasion{gap:6px;padding:9px 7px}
  .occasion small{font-size:11.5px}
  .occasion .arrow{bottom:5px;right:5px;width:17px;height:17px}
- .demo-caption{font-size:11px;gap:6px;max-width:42.5%}
- .demo-caption .icon{width:18px;height:18px}
  .feature-copy{padding:19px}
  .request{padding-inline:15px}
  .card-price{gap:.3em}
@@ -300,7 +299,6 @@
  .hero-copy h1{width:min(68vw,31svh)}
  .hero-copy p{font-size:13px;margin-top:7px}
  #visit-types{top:73.5%}
- .demo-caption{bottom:29.8%}
  .occasion .etching{width:34px;height:34px}
 }
 @media(max-height:600px) and (orientation:landscape){
@@ -313,6 +311,8 @@
  .forest .poster{left:50%;translate:-50% 0;width:min(78vw,131svh);top:13.9%}
  .forest .spruce{width:22%;bottom:27%}
  .forest .pine,.forest .stand{bottom:22%}
+ .forest .right-copse{bottom:30%;width:18%}
+ .forest .right-sapling{bottom:23%;width:15%}
  .forest .stone{inset:43% -2% -2%}
  .forest .shelter{background:linear-gradient(#0b1016a8,transparent 15%,transparent 50%,#080908b8 85%),radial-gradient(ellipse 42% 33% at 16% 57%,#06090bde,transparent)}
  .hero-house{left:auto;right:6%;translate:none;top:auto;width:min(59vw,99svh);bottom:26%}
@@ -320,8 +320,6 @@
  .hero-copy h1{width:min(32vw,50svh)}
  .hero-copy p{font-size:11.5px;line-height:1.15;max-width:19em;margin-top:4px}
  #choose-bath{font-size:12px;--h:32px;gap:7px;padding:.2em .5em .2em .85em}
- .demo-caption{right:4%;max-width:28%;bottom:23.8%;font-size:11px;gap:5px}
- .demo-caption .icon{width:19px;height:19px}
  #visit-types{grid-template-columns:repeat(4,minmax(0,1fr));inset:79.3% 3% 2%;gap:6px}
  .occasion{display:flex;align-items:center;gap:7px;padding:5px 7px}
  .occasion strong{font-size:14px}
@@ -379,7 +377,6 @@
  .occasion{align-items:flex-start;padding-block:9px 5px}
  .occasion .arrow{bottom:4px;right:5px}
  .occasion .etching{width:22px;height:22px}
- .demo-caption{bottom:23.1%}
 }
 @media(max-height:365px) and (orientation:landscape){
  .occasion{padding-top:5px}

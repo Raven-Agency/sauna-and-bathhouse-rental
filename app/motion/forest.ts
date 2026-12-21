@@ -12,7 +12,7 @@ export function openForest(desktop:boolean){
     {transform:'translateY('+dy+'px)',clipPath:'inset(5% 0 7% 0)'},
     {transform:'translateY(0)',clipPath:'inset(0)'}
   ],{duration:480,easing:soft}))
-  for(const [role,x] of [['.spruce',10],['.stand',6],['.pine',-11],['.brush',14],['.boulder',-12]] as const){
+  for(const [role,x] of [['.spruce',10],['.stand',6],['.right-copse',-4],['.pine',-11],['.right-sapling',-8],['.brush',14],['.boulder',-12]] as const){
    const el=scene.querySelector<HTMLElement>(role+' .object')
    if(el)active.push(el.animate([{transform:'translateX('+x+'px)'},{transform:'translateX(0)'}],{duration:640,easing:soft}))
   }
@@ -23,7 +23,7 @@ export function camera(){
  const scene=document.getElementById('hero')!
  const word=scene.querySelector<HTMLElement>('.poster')!
  const dot=word.querySelector<SVGElement>('.sign-stop')!
- const alts=[['brush',1],['boulder',.85],['stone',.14],['stand',.36],['spruce',.67],['pine',.6],['ridge',.17],['valley',.065]] as const
+ const alts=[['brush',1],['boulder',.85],['stone',.14],['stand',.36],['right-copse',.24],['spruce',.67],['pine',.6],['right-sapling',.76],['ridge',.17],['valley',.065]] as const
  const planes=alts.map(([selector,weight])=>({el:scene.querySelector<HTMLElement>('.forest .'+selector)!,weight}))
  const target=[0,0,0,0],now=[0,0,0,0]
  let raf=0,last=0,live=false
