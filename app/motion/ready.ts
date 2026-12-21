@@ -152,9 +152,13 @@ export function prepareArrival(activate:(intro:boolean)=>void){
    retry.focus({preventScroll:true})
    return
   }
-  const warm=nav?.type==='reload'||!entrySources.some(src=>
-    (performance.getEntriesByName(src)[0] as PerformanceResourceTiming|undefined)?.transferSize)
-  const intro=allowIntro&&gate&&!warm&&!location.hash&&scrollY<2&&!document.hidden
+  // The opening gesture belongs to a fresh top-level entry, not to an
+  // image revalidation request. A cached edition must not skip the same
+  // normal-navigation gesture that the former max-age=0 entry displayed.
+  // Normal reload, history, direct anchors and reduced motion stay separate.
+  const navigationEntry=nav?.type==='navigate'||(!nav&&entrySources.some(src=>
+    (performance.getEntriesByName(src)[0] as PerformanceResourceTiming|undefined)?.transferSize))
+  const intro=allowIntro&&gate&&navigationEntry&&!location.hash&&scrollY<2&&!document.hidden
   try{activate(intro)}finally{
    delete d.dataset.arrival
    d.dataset.arrivalResult=failed.length?'fallback_ready':'decoded_or_ready'

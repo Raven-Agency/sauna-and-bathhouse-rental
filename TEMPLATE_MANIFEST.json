@@ -18,5 +18,18 @@
     ],
     "modes": {"desktop":"fine pointer, hover and >1120px; measured height and content fit for pin/cascade","touch":"natural flow; local masks, no simulated pointer","hybrid":"last actual pointer interaction, not touch-point count alone","reduced":"natural reading flow with no idle, sticky story, cascade or camera"},
     "verification": {"sourceChecks":["npm run build","npm run typecheck","npm run lint","npm test"],"route":"/","evidence":"private MOTION_QA_REPORT.md with per-device observations, recorded runs, limits and recovery state; not served by site"}
+  },
+  "performance": {
+    "commission": "NEXT.JS PERFORMANCE OPTIMIZATION & ZERO-VISUAL-REGRESSION v1.0",
+    "baseline": "406e2fc49efaf0db9b423436ab7b0eb6ff7776af",
+    "artDelivery": {
+      "sources": ["next.config.mjs", "app/art-delivery.ts", "app/Art.tsx", "app/loader.ts"],
+      "identity": "No asset conversion in this stage. Existing app/art-sizes.ts, responsive choices, dimensions, alpha, color and physical filenames are unchanged.",
+      "cacheVersion": "SHA-256 edition of sorted names and exact bytes from public/art, computed by the current Next build/start. Same srcset picks the same physical asset, adding only the edition query.",
+      "cacheBehavior": "Only known current-edition artwork has a long immutable browser cache. Bare/older URLs still resolve and revalidate; errors, documents and request data do not inherit this header.",
+      "regenerate": "Rebuild and start the same artifact with its public/art directory when adding or replacing assets. Never patch artwork inside a running edition."
+    },
+    "readiness": "The same decode, font, layout and fallback gates; the entrance remains for ordinary initial navigation even if its unchanged artwork is in cache, not for explicit reload, direct hashes or history restoration.",
+    "evidence": "Private NEXTJS_PERFORMANCE_QA_REPORT.md with matched cold/return runs, art-byte identity, responsive/browser matrices and acknowledged limits."
   }
 }
