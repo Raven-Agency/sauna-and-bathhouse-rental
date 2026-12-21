@@ -1,23 +1,9 @@
 /* Grounded window light. The screen does not move on its own. */
 .window-light{display:none}
 .window-light{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-@keyframes timber{
- 0%,100%{transform:translateX(38%);opacity:.69}
- 26%{transform:translateX(56%);opacity:1}
- 56%{transform:translateX(15%);opacity:.84}
- 77%{transform:translateX(1%);opacity:.52}
-}
-@keyframes corner{
- 0%,100%{transform:translateX(36%);opacity:.53}
- 52%{transform:translateX(62%);opacity:1}
-}
 @media (prefers-reduced-motion:no-preference){
  html:is([data-motion=local],[data-motion=wide]) .window-light{display:block}
- .fire-track{animation:timber 11.4s cubic-bezier(.39,.12,.43,.89) infinite paused}
- .forest[data-alive] .fire-track{animation-play-state:running}
  html[data-motion=local] .west-glass{display:none}
- html[data-motion=local] .fire-track{animation-name:corner;animation-duration:7.7s}
- .fire-track.echo{animation-delay:.08s}
 }
 /* Two adjacent printed interiors are the foreground, not stacked slides.
    Native sticky stays bounded by this one pair, without spacer elements. */
@@ -164,54 +150,25 @@ html[data-mouse] :is(input,textarea,select):hover{outline:2px solid currentColor
    valley in different time, behind type, timber and edge silhouettes.
    Idle owns transform on img/pseudo only. The camera owns placement
    translate, and native scroll owns translate on the inner object. */
-@keyframes low-bank{
-  0%,100%{transform:translate3d(-17%,4%,0) scaleY(.8);opacity:.28}
-  44%{transform:translate3d(4%,-6%,0);opacity:.88}
-  72%{transform:translate3d(19%,-4%,0) scaleY(.76);opacity:.46}
-}
-@keyframes high-bank{
-  0%,100%{transform:translate3d(13%,4%,0);opacity:.39}
-  53%{transform:translate3d(-13%,-4%,0) scaleY(1.22);opacity:.87}
-}
-@keyframes windward{
-  0%,100%{transform:skewX(-.32deg)}
-  38%{transform:skewX(.78deg)}
-  59%{transform:skewX(.29deg)}
-  75%{transform:skewX(.58deg)}
-}
-@keyframes terrace{
-  0%,100%{transform:scaleX(.96);opacity:.64}
-  41%{transform:scaleX(1.065);opacity:.93}
-  75%{transform:scaleX(1);opacity:.7}
-}
 @media (prefers-reduced-motion:no-preference){
- html:is([data-motion=wide],[data-motion=local]) .forest{--wind:paused}
- html:is([data-motion=wide],[data-motion=local]) .forest[data-alive]{--wind:running}
  html[data-motion] .forest .mist{inset:14% -6% 45%}
- html[data-motion] .forest .mist::before,html[data-motion] .forest .mist::after{
+ html[data-motion] .forest .cloud-bank{
   content:"";position:absolute;inset:2% 2% 3%;
   background:radial-gradient(ellipse 18% 18% at 29% 42%,#e1e9f2ad,transparent),
    radial-gradient(ellipse 12% 13% at 40% 47%,#d1dce99e,transparent),
    radial-gradient(ellipse 25% 19% at 51% 56%,#cbd9e8a1,transparent),
    radial-gradient(ellipse 12% 17% at 67% 46%,#dbe1eaac,transparent),
    radial-gradient(ellipse 23% 12% at 72% 45%,#cad6e5ad,transparent);
-  animation:low-bank 14.8s -2.3s ease-in-out infinite var(--wind)
+  opacity:.48;pointer-events:none
  }
- html[data-motion] .forest .mist::after{
+ html[data-motion] .forest .cloud-bank.high{
   inset:-31% 1% 27%;background:radial-gradient(ellipse 21% 19% at 22% 43%,#c7d4e382,transparent),
    radial-gradient(ellipse 17% 12% at 33% 44%,#98aabb96,transparent),
    radial-gradient(ellipse 29% 21% at 62% 55%,#c8d8e795,transparent),
    radial-gradient(ellipse 16% 12% at 77% 47%,#cedbe594,transparent);
-  animation:high-bank 19s -4.8s ease-in-out infinite var(--wind)
+  opacity:.42
  }
- html[data-motion=wide] .forest :is(.spruce,.pine,.right-sapling) img{
-  transform-origin:50% 95%;animation:windward 9s -2s ease-in-out infinite var(--wind)
- }
- html[data-motion=wide] .forest .pine img{animation-delay:-.7s;animation-duration:8.2s}
- html[data-motion=wide] .forest .right-sapling img{animation-delay:-3.2s;animation-duration:10.1s}
- html[data-motion] .hero-house .pool{animation:terrace 11.4s ease-in-out infinite var(--wind)}
- html[data-motion=local] .forest .mist::after{content:none}
- html[data-motion=local] .forest .mist::before{animation-duration:12s}
+ html[data-motion=local] .forest .cloud-bank.high{display:none}
 }
 @media (max-width:700px) and (prefers-reduced-motion:no-preference){
  html[data-motion] .forest .mist{inset:5% -5% 68%}

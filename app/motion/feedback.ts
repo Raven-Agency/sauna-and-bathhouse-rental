@@ -19,9 +19,7 @@ export function feedback(desktop:boolean){
    const el=r.target
    if(!(el instanceof HTMLElement))continue
    if(r.attributeName==='aria-pressed')confirm(el)
-   else if(r.attributeName==='open'&&el instanceof HTMLDetailsElement&&el.open){
-    for(const child of el.children)if(child.tagName!=='SUMMARY')unroll(child)
-   }else if(additions.has(el.id)){
+   else if(additions.has(el.id)){
     for(const item of r.addedNodes)if(item instanceof Element)unroll(item)
    }else if(el.matches('.copy-area small')&&el.textContent)confirm(el)
   }

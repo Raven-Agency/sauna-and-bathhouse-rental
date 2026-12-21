@@ -1,0 +1,22 @@
+{
+  "template": "КОВШ",
+  "motionRepair": {
+    "commission": "Motion Perfection & Repair v1.2",
+    "baseline": "4a7311218ceec051c0ea11c220f07593641f8de1",
+    "routes": ["/"],
+    "engines": {"primary":"gsap@3.15.1","plugins":["ScrollTrigger"],"native":["CSS sticky","dialog","details","IntersectionObserver","ResizeObserver"]},
+    "readiness": {"sources":["app/motion/Airlock.tsx","app/motion/ready.ts"],"gates":["actual currentSrc and decode for hero","local fonts","first visible views","layout/runtime"],"failure":"retry or continue with static content","belowFold":"decode near viewport; original low-resolution composition until ready"},
+    "scenes": [
+      {"targets":["#hero .forest",".hero-house"],"source":"app/motion/embers.ts","driver":"scoped GSAP score; visible wall time only","carriers":["two different fog banks","rooted foreground crowns","registered window masks and terrace reflection"],"anchors":["house","right grove stacking","poster","headline","CTA"],"limitSeconds":4.65,"lifecycle":"intersection and visibility pause; modal suspension; reduced-motion/media revert"},
+      {"targets":["#hero .forest","#hero .poster"],"source":"app/motion/forest.ts","driver":"separate bounded pointer camera and finite entrance","recompute":"pointer geometry invalidated by exit, focus, scroll and resize"},
+      {"targets":["#comparison",".compare-stage","#baths","#group-example","#rates"],"source":"app/motion/pin.ts","driver":"single labelled GSAP scrub timeline / ScrollTrigger; native sticky stage; no JS spacer","geometry":"measured catalog/rates/example, header clearance, row count; identity from data-room","holds":["catalog","example","rates"],"release":"kill trigger and score; restore styles, inert and accessibility state"},
+      {"targets":[".preparation","#visit-steps",".features"],"source":"app/motion/passage.ts","driver":"measured sticky overlap, landscape ScrollTrigger sample","fit":"only if readable steps and incoming pair fit; otherwise continuous flow"},
+      {"targets":[".courtyard",".facade",".feature-room",".reprise",".ruled",".step"],"sources":["app/motion/passage.ts","app/motion/land.ts","app/motion/optics.css"],"driver":"single landscape ScrollTrigger with cached geometry; registered independent nested tracks","anchors":["body text","labels","prices","inputs"]},
+      {"targets":[".gallery-room",".sheet","#faq details"],"sources":["app/motion/Frame.tsx","app/store.ts","app/motion/motion.css"],"driver":"decoded directional GSAP image reveal; GSAP sheet dismissal after history resolution; native accessible intrinsic disclosure transitions where supported","fallback":"immediate native state under reduced motion/unsupported CSS"},
+      {"targets":["#site-header","a[href^='#']"],"sources":["app/motion/header.ts","app/motion/navigation.ts"],"driver":"native scrolling, cancellable navigation to readable holds; shared actual header clearance"},
+      {"targets":["#bath-grid","#evenings","#rate-list","#faq-rows","#room-gallery"],"sources":["app/Actions.tsx","app/Gallery.tsx","app/catalog.ts"],"counts":"collection, slots and mounted children; extra entries disable fit-dependent pin; limit and gallery bounds are data driven"}
+    ],
+    "modes": {"desktop":"fine pointer, hover and >1120px; measured height and content fit for pin/cascade","touch":"natural flow; local masks, no simulated pointer","hybrid":"last actual pointer interaction, not touch-point count alone","reduced":"natural reading flow with no idle, sticky story, cascade or camera"},
+    "verification": {"sourceChecks":["npm run build","npm run typecheck","npm run lint","npm test"],"route":"/","evidence":"private MOTION_QA_REPORT.md with per-device observations, recorded runs, limits and recovery state; not served by site"}
+  }
+}

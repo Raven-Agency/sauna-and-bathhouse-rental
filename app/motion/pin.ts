@@ -1,3 +1,5 @@
+import {gsap} from 'gsap'
+import {ScrollTrigger} from 'gsap/ScrollTrigger'
 /* One native sticky stage, one document scroll sample, one measured
    score. The example is the physical link: it first belongs below the
    catalogue, then fronts the tariff sheet. No scroll or wheel capture. */
@@ -25,7 +27,7 @@ export function attach(wrapper:HTMLElement,clearance:number):Held{
  const units=view(stripe,'dl>div')
  // These are scroll lengths, not timers. Real reading poses remain
  // stationary indefinitely. Recalculated on any content or size change.
- const firstRest=a*.36, opening=b*1.35, middleRest=b*1.14
+ const firstRest=a*.52, opening=b*1.48, middleRest=b*1.34
  const lift=a*.84+z*.51, lastRest=z*.47
  const travel=Math.round(firstRest+opening+middleRest+lift+lastRest)
  const s=firstRest/travel,m=s+opening/travel,n=m+middleRest/travel,t=n+lift/travel
@@ -129,9 +131,10 @@ export function attach(wrapper:HTMLElement,clearance:number):Held{
   }
  })
  let last=-1
- const read=()=>clamp((scrollY-start)/travel)
+ const driver={position:clamp((scrollY-start)/travel)}
+ const read=()=>driver.position
  function paint(){
-  const p=read()
+  const p=driver.position
   if(p===last)return
   last=p
   const tag=p<=s?'baths':p<m?'compare':p<=n?'example':p<t?'prices':'rates'
@@ -153,7 +156,14 @@ export function attach(wrapper:HTMLElement,clearance:number):Held{
   lock(example,q<.53)
   lock(rates,r<.28)
  }
- paint()
+ // One scrubbed GSAP score drives the three physical areas; native sticky
+ // owns the stationary stage. No additional spacer or wheel interception.
+ gsap.registerPlugin(ScrollTrigger)
+ const score=gsap.timeline({paused:true,onUpdate:paint})
+ score.fromTo(driver,{position:0},{position:1,duration:1,ease:'none'})
+ for(const [name,time] of Object.entries({catalog:0,unfold:s,example:m,handoff:n,rates:t}))score.addLabel(name,time)
+ const trigger=ScrollTrigger.create({id:'rental-comparison',trigger:wrapper,start:()=>start,end:()=>start+travel,animation:score,scrub:true})
+ trigger.update();paint()
  return {
   paint,read,
   at(node){
@@ -161,6 +171,7 @@ export function attach(wrapper:HTMLElement,clearance:number):Held{
    return index<0?null:start+travel*stops[index]
   },
   dispose(){
+   trigger.kill();score.kill()
    for(const clear of reset)clear()
    for(const s of [...sections,...controls])s.inert=false
    delete wrapper.dataset.held;delete wrapper.dataset.phase

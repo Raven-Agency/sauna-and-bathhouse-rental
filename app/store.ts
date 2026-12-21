@@ -1,4 +1,5 @@
 'use client'
+import {gsap} from 'gsap'
 import {useSyncExternalStore} from 'react'
 import {empty,choose,toggle,type FormState} from './logic'
 import {byId} from './catalog'
@@ -17,14 +18,25 @@ export const toggleTopic=(id:string)=>setFields({topics:toggle(current.fields.to
 let origin:HTMLElement|null=null
 let pending:(()=>void)|undefined
 let waiting=false
+let leave:gsap.core.Tween|undefined
 function finish(){
+ if(leave)return
  const last=origin,go=pending
- origin=null;pending=undefined;waiting=false
- apply({panel:null})
- window.removeEventListener('popstate',finish)
- requestAnimationFrame(()=>{if(go)go();else last?.focus({preventScroll:true})})
+ const applyClose=()=>{
+  leave=undefined;origin=null;pending=undefined;waiting=false
+  apply({panel:null})
+  window.removeEventListener('popstate',finish)
+  requestAnimationFrame(()=>{if(!current.panel){if(go)go();else last?.focus({preventScroll:true})}})
+ }
+ const el=document.querySelector<HTMLDialogElement>('.sheet[open]')
+ if(el&&!document.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  waiting=true
+  el.dataset.leaving='true'
+  leave=gsap.to(el,{opacity:0,y:el.classList.contains('menu-sheet')?-5:7,duration:.14,ease:'power1.in',onComplete:applyClose})
+ }else applyClose()
 }
 export function show(p:Panel){
+ if(waiting)return
  if(!current.panel){
   origin=document.activeElement as HTMLElement
   try{

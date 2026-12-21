@@ -3,6 +3,7 @@ import {project} from '../catalog'
 /* With scripting disabled (or this script blocked), there is no barrier.
    A failed bundle cannot strand an otherwise readable server page. */
 const begin=`(function(){
+ if(location.pathname!=='/')return;
  var d=document.documentElement;
  var nav=performance.getEntriesByType('navigation')[0];
  if(nav&&nav.type==='back_forward')return;

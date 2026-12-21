@@ -24,7 +24,7 @@ export function Landscape(){
  return <div className="scene forest" data-scene="hero-landscape" aria-hidden="true">
   <Art art="sky" role="sky cover" sizes={full} early/>
   <Art art="valley" role="valley cover" sizes={full} priority/>
-  <span className="mist" data-plane="mist"/>
+  <span className="mist" data-plane="mist"><i className="cloud-bank low"/><i className="cloud-bank high"/></span>
   <Art art="ridge" role="ridge" sizes={full} early/>
   <Art art="stand" role="stand" sizes={inward} early/>
   <Art art="stand" slot="right-copse" role="right-copse" sizes="(max-width: 700px) 27vw, 23vw" early/>

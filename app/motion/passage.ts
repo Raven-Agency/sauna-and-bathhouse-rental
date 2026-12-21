@@ -8,8 +8,8 @@ const round=(p:number)=>Math.round(p*1000)/1000
 // Each action has a specific carrier, a visible point of arrival and a
 // measured reading stop. Only the landscape and foreground have exits.
 const score=[
- ['distant','.forest :is(.sky,.valley,.ridge,.stone,.stand,.right-copse) .object',.05,.44],
- ['near','.forest :is(.spruce,.pine,.right-sapling,.boulder,.brush) .object',.23,.66],
+ ['distant','.forest :is(.sky,.valley,.ridge,.stone,.stand,.right-copse) .object',.14,.63],
+ ['near','.forest :is(.spruce,.pine,.right-sapling,.boulder,.brush) .object',.37,.78],
  ['mist','.forest .mist',.07,.52],
  ['court','.courtyard',.01,.31],['depth','.courtyard .cover,.facade .cover,.facade .far',.02,.37],
  ['highlight','.highlight',.015,.15],
@@ -34,8 +34,9 @@ function compile(held:boolean,height:number,sticky:HTMLElement,correction:number
    const top=r.top+scrollY-(sticky.contains(el)?correction:0)
    let lead=role==='step'&&innerWidth>700?r.left/innerWidth*.15:0
    if(role==='highlight')lead=Math.min(.09,r.height/height*.28)
-   const start=exit?begin*height:Math.max(0,top-height+(begin+lead)*height)
-   const finish=exit?end*height:Math.min(max,top-height+(end+lead)*height+Math.min(r.height,height*.6)*.16)
+   const travel=exit?Math.min(height,document.getElementById('hero')!.offsetHeight):height
+   const start=exit?begin*travel:Math.max(0,top-height+(begin+lead)*height)
+   const finish=exit?end*travel:Math.min(max,top-height+(end+lead)*height+Math.min(r.height,height*.6)*.16)
    if(finish<=start)continue
    tracks.push({role,el,start,end:finish,exit,last:NaN})
   }

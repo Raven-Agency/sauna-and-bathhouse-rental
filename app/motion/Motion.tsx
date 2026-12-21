@@ -1,6 +1,8 @@
 'use client'
 
 import {useEffect} from 'react'
+import {gsap} from 'gsap'
+import {ScrollTrigger} from 'gsap/ScrollTrigger'
 import {prepareArrival,prepareLower,profile,root,sceneReady} from './ready'
 import {camera,openForest} from './forest'
 import {scenery} from './land'
@@ -13,6 +15,7 @@ import type {Held} from './pin'
 
 function run(intro:boolean){
  if(!window.ResizeObserver||!window.IntersectionObserver||!Element.prototype.animate)return ()=>{}
+ gsap.registerPlugin(ScrollTrigger)
  const d=root()
  const host=document.getElementById('comparison')!
  const button=host.querySelector<HTMLButtonElement>('.read-inline')!
@@ -32,10 +35,11 @@ function run(intro:boolean){
  const cut=intro&&!profile().reduced?openForest(profile().desktop):()=>{}
  const frame=()=>{
   paint=0
-  if(!document.hidden){held?.paint();readingPath.paint()}
+  if(!document.hidden)readingPath.paint()
   if(!document.hidden&&!document.querySelector('dialog[open]')&&!document.activeElement?.matches('#request-form :is(textarea,input,select)'))local?.show()
  }
  const scroll=()=>{if(!paint&&local)paint=requestAnimationFrame(frame)}
+ const landscapeClock=ScrollTrigger.create({id:'rental-landscape',start:0,end:'max',onUpdate:scroll})
  function refresh(){if(!stopped&&!updating)updating=requestAnimationFrame(sync)}
  function sync(){
   updating=0
@@ -101,6 +105,7 @@ function run(intro:boolean){
   }
   readingPath.measure(wide,!!held,reduced,readMode,rail.clearance())
   if(!reduced){local=scenery(wide,!!held);local.show()}
+  landscapeClock.refresh()
   held?.paint()
  }
  function reading(){
@@ -136,7 +141,6 @@ function run(intro:boolean){
    tapFirst=false;refresh();requestAnimationFrame(()=>{if(!stopped)mouse(e)})
   }
  },listen)
- window.addEventListener('scroll',scroll,listen)
  document.addEventListener('scroll',e=>{if(e.target instanceof HTMLDialogElement)scroll()}, {...listen,capture:true})
  document.addEventListener('focusin',scroll,listen)
  const content=new MutationObserver(records=>{
@@ -157,7 +161,7 @@ function run(intro:boolean){
  sync()
  if(location.hash)nav.hash()
  return ()=>{
-  stopped=true;ac.abort();cut();stopLower();size.disconnect();nav.dispose()
+  stopped=true;landscapeClock.kill();ac.abort();cut();stopLower();size.disconnect();nav.dispose()
   rail.dispose();stopLight();content.disconnect();readingPath.dispose()
   cancelAnimationFrame(updating);cancelAnimationFrame(paint)
   stopFeedback?.();stopCamera?.();local?.dispose();held?.dispose()

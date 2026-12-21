@@ -63,7 +63,7 @@ html[data-motion=wide] .courtyard :is(.left-chair,.right-chair) [data-view=decod
 .left-chair{--side:96%}.right-chair{--side:4%}
 
 @media(prefers-reduced-motion:no-preference){
- html[data-motion=wide] .sheet[open] .sheet-inner{animation:unseal .17s cubic-bezier(.15,.55,.18,1)}
+ html:is([data-motion=wide],[data-motion=local]) .sheet[open] .sheet-inner{animation:unseal .17s cubic-bezier(.15,.55,.18,1)}
  html[data-motion] .sheet[open]::backdrop{animation:shade .15s ease-out}
  html[data-mouse] .arrow>.icon{transition:translate .15s cubic-bezier(.15,.55,.18,1)}
  html[data-mouse] .pill:not(:disabled):hover .arrow>.icon{translate:13% -13%}
@@ -80,4 +80,20 @@ html[data-motion=wide] .courtyard :is(.left-chair,.right-chair) [data-view=decod
 }
 .facade.bor[style*="--aperture"]{
  clip-path:polygon(0 var(--aperture),100% var(--peak),100% 100%,0 100%)
+}
+
+
+/* The actual dialog, including Escape/history, owns its short exit.
+   Keep the page rail from moving behind a mobile sheet. */
+html:has(.sheet[open]){overflow:hidden}
+html{scrollbar-gutter:stable}
+.sheet[data-leaving]{pointer-events:none}
+@supports (interpolate-size:allow-keywords) and selector(details::details-content){
+ @media(prefers-reduced-motion:no-preference){
+  details::details-content{interpolate-size:allow-keywords;block-size:0;overflow:clip;
+   transition:block-size .23s cubic-bezier(.22,.62,.22,1),content-visibility .23s allow-discrete}
+  details[open]::details-content{block-size:auto}
+  summary .icon{transition:rotate .22s}
+  details[open]>summary .icon:last-child{rotate:180deg}
+ }
 }

@@ -70,6 +70,9 @@ export function prepareArrival(activate:(intro:boolean)=>void){
  // watchdog is only for a missing bundle, never for a stalled hero asset.
  clearTimeout(window.entryLimit)
  const d=root(),cover=document.getElementById('airlock')!
+ // Next also renders this layout around the native not-found route.
+ // Never open the business-site loading barrier when there is no scene.
+ if(!document.getElementById('hero')){delete d.dataset.arrival;return ()=>{}}
  const status=cover.querySelector('.waiting')!
  let disposed=false,revision=0,done=false,frame=0
  const allowIntro=d.dataset.arrival==='preparing'&&!location.hash&&!scrollY

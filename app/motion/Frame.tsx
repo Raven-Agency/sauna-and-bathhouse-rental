@@ -1,5 +1,6 @@
 'use client'
 import {useLayoutEffect,useRef,useState} from 'react'
+import {gsap} from 'gsap'
 import {Interior} from '../Art'
 import {prepareView,profile} from './ready'
 
@@ -12,9 +13,9 @@ export function Frame({id,src,ordinal,onDisplay}:{id:string;src:string;ordinal:n
  useLayoutEffect(()=>{
   let stale=false
   const scene=wrap.current!.querySelector<HTMLElement>('.new-view .gallery-room')!
-  let animation:Animation|undefined
+  let animation:gsap.core.Tween|undefined
   const settle=()=>{if(!stale)setPrior({id,src,ordinal})}
-  const change=()=>{animation?.cancel();settle()}
+  const change=()=>{animation?.kill();settle()}
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
   reduced.addEventListener('change',change)
   prepareView(scene).then(ok=>{
@@ -22,13 +23,12 @@ export function Frame({id,src,ordinal,onDisplay}:{id:string;src:string;ordinal:n
    onDisplay(ordinal)
    if(!moving)return
    const mode=profile()
-   if(!ok||mode.reduced||!scene.animate||document.hidden){settle();return}
+   if(!ok||mode.reduced||document.hidden){settle();return}
    const amount=mode.desktop?84:36
    const start=prior.ordinal<ordinal?'inset(0 0 0 '+amount+'%)':'inset(0 '+amount+'% 0 0)'
-   animation=scene.animate([{clipPath:start},{clipPath:'inset(0)'}],{duration:mode.desktop?235:145,easing:'cubic-bezier(.2,.52,.24,1)'})
-   animation.onfinish=settle
+   animation=gsap.fromTo(scene,{clipPath:start},{clipPath:'inset(0)',duration:mode.desktop?.34:.21,ease:'power2.out',overwrite:true,clearProps:'clipPath',onComplete:settle})
   })
-  return ()=>{stale=true;animation?.cancel();reduced.removeEventListener('change',change)}
+  return ()=>{stale=true;animation?.kill();reduced.removeEventListener('change',change)}
  },[id,src,ordinal,prior.ordinal,moving,onDisplay])
  return <div ref={wrap} className="window-frame" data-changing={moving||undefined}>
   {moving&&<div className="old-view" aria-hidden="true"><Interior src={prior.src}/></div>}
