@@ -3,7 +3,7 @@ import {project} from '../catalog'
 /* With scripting disabled (or this script blocked), there is no barrier.
    A failed bundle cannot strand an otherwise readable server page. */
 const begin=`(function(){
- if(location.pathname!=='/')return;
+ if(location.pathname!=='/'&&!location.pathname.startsWith('/clients/'))return;
  var d=document.documentElement;
  var nav=performance.getEntriesByType('navigation')[0];
  if(nav&&nav.type==='back_forward')return;
@@ -31,9 +31,9 @@ const begin=`(function(){
 export function ArrivalScript(){
  return <script dangerouslySetInnerHTML={{__html:begin}}/>
 }
-export function Airlock(){
- return <div id="airlock" role="region" aria-label={project.brand}>
-  <div className="arrival-mark" aria-hidden="true"/>
+export function Airlock({brand,mask,official}:{brand?:string;mask?:string;official?:boolean}={}){
+ return <div id="airlock" role="region" aria-label={brand??project.brand}>
+  <div className={'arrival-mark'+(official?' actual-mark':'')} style={official&&mask?{backgroundImage:"url("+mask+")",maskImage:"none",WebkitMaskImage:"none"}:mask?{maskImage:"url("+mask+")",WebkitMaskImage:"url("+mask+")"}:undefined} aria-hidden="true"/>
   <span className="waiting" role="status" aria-busy="true">Загружаем первый экран</span>
   <div className="retry">
    <p role="alert">Не удалось загрузить первый экран.</p>

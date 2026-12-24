@@ -97,3 +97,5 @@ html{scrollbar-gutter:stable}
   details[open]>summary .icon:last-child{rotate:180deg}
  }
 }
+
+.arrival-mark.actual-mark{background-color:transparent;background-size:contain;background-position:center;background-repeat:no-repeat}.arrival-mark.actual-mark:before{inset:auto 0 -7px;height:2px;background:var(--inverted)}

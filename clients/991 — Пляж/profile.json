@@ -1,0 +1,36 @@
+{
+  "key": "991 — Пляж",
+  "brand": "ПЛЯЖ",
+  "branch": "Казань, Оренбургский Тракт, 170",
+  "lead": "Кроме посещения термального комплекса здесь предусмотрены индивидуальные бани. У такого формата свой вход, парная и комната отдыха.",
+  "ask": "Как арендовать индивидуальную баню с отдельным входом, не покупая обычный билет?",
+  "direction": "Частные бани НУР и САФ",
+  "offers": [
+    "Индивидуальная баня"
+  ],
+  "unit": "hour",
+  "slug": "vca3896e4b17202",
+  "hours": null,
+  "map": "https://yandex.ru/maps/org/plyazh/29943558261/",
+  "features": [
+    "Предварительная запись",
+    "Хаммам"
+  ],
+  "terms": [],
+  "logo": "brand.svg",
+  "palette": {
+    "coal": "#375869",
+    "action": "#3d6478",
+    "action-over": "#2a4450",
+    "selected": "#375563",
+    "focus": "#3d6478",
+    "paper": "#faf5ee",
+    "panel": "#f3ebe0",
+    "surface": "#fdfaf7",
+    "border": "#d9c7b4",
+    "strong-border": "#6e8188",
+    "inverted": "#fcfaf6",
+    "light-action": "#fbf7f2"
+  },
+  "official": "https://plyazh.pro/tickets"
+}

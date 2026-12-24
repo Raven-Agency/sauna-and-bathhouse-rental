@@ -6,3 +6,12 @@ out/
 next-env.d.ts
 .vercel/
 *.log
+
+# Private operator material; not in deployment.
+/PLAN.md
+/CLIENT_SOURCE_REPORT.md
+/CLIENT_OUTREACH.html
+/CLIENT_REGISTER*
+/private/
+
+/node_modules

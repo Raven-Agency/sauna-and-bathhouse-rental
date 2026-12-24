@@ -1,0 +1,38 @@
+{
+  "brand": "Азалия",
+  "branch": "Казань, ул. Нариманова, 15",
+  "direction": "Номер с сауной в Казани",
+  "offers": [
+    "Запрос двухместного номера с сауной"
+  ],
+  "unit": "day",
+  "lead": "На сайте филиала на Нариманова в разделе повышенного комфорта указан двухместный номер с сауной. Узнайте, доступна ли именно эта категория на ваши даты.",
+  "ask": "Есть ли свободный двухместный номер с сауной и какова цена всего проживания?",
+  "features": [
+    "Двухместное размещение",
+    "Сауна при номере"
+  ],
+  "terms": [
+    "Почасовую аренду отдельной сауны не предлагаем. Действующий тариф и доступность категории не опубликованы на открытой странице."
+  ],
+  "key": "976-azaliya",
+  "slug": "ved03e7087e0801",
+  "hours": null,
+  "map": "https://yandex.com/maps/org/azaliya/203407110722/",
+  "format": "stay",
+  "official": "https://nar.azalya-hotel.ru/nomera/povyshennyy_komfort/dvukhmestnyy-nomer-s-saunoy/",
+  "palette": {
+    "action": "#00414b",
+    "action-over": "#00343c",
+    "coal": "#0f2829",
+    "selected": "#00414b",
+    "focus": "#00414b",
+    "paper": "#f1f0e2",
+    "panel": "#f7f6ee",
+    "surface": "#edebdb",
+    "border": "#9db3ad",
+    "strong-border": "#6c908f",
+    "inverted": "#fafbf5",
+    "light-action": "#beaa7f"
+  }
+}

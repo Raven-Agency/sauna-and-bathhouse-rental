@@ -1,0 +1,38 @@
+{
+  "key": "993 — Татарская баня - Кунак мунчасы",
+  "brand": "Кунак мунчасы",
+  "branch": "Казань, Каюма Насыри, 13",
+  "lead": "В клубе есть программы для двоих различной продолжительности. Состав группы и дополнительных участников стоит согласовать заранее.",
+  "ask": "Как отличаются программы для двоих и возможна ли доплата за дополнительных гостей?",
+  "direction": "Татарская баня, чан и отдых компании",
+  "offers": [
+    "Программа на три часа",
+    "Программа на четыре часа",
+    "Программа на пять часов"
+  ],
+  "unit": "hour",
+  "slug": "v0be4e84d8a763c",
+  "hours": null,
+  "map": "https://yandex.ru/maps/org/tatarskaya_banya_kunak_munchasy/35362504709/",
+  "features": [
+    "Предварительная запись",
+    "Финская парная"
+  ],
+  "terms": [],
+  "logo": "brand.svg",
+  "palette": {
+    "coal": "#2e4e3b",
+    "action": "#335842",
+    "action-over": "#243c2d",
+    "selected": "#2f4c3a",
+    "focus": "#335842",
+    "paper": "#faf8f5",
+    "panel": "#f2efe9",
+    "surface": "#fdfcfa",
+    "border": "#d2b3a9",
+    "strong-border": "#687a6a",
+    "inverted": "#fcfaf6",
+    "light-action": "#fbfaf7"
+  },
+  "official": "https://usadba-kunak.ru/obekty/tatarskaya-banya-kunak-munchasy/"
+}

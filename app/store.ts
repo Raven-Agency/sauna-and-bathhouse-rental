@@ -2,19 +2,21 @@
 import {gsap} from 'gsap'
 import {useSyncExternalStore} from 'react'
 import {empty,choose,toggle,type FormState} from './logic'
-import {byId} from './catalog'
+import {catalogue,type Profile} from './profile'
 type Panel={id:'details';room:string;index:number}|{id:'menu'}|{id:'message';channel:string}
 type Store={fields:FormState;panel:Panel|null}
+export function createUi(data:ReturnType<typeof catalogue>,profile?:Profile){
+const {byId}=data
 const initial:Store={fields:empty,panel:null}
 let current=initial
 const subs=new Set<()=>void>()
 function listen(fn:()=>void){subs.add(fn);return ()=>{subs.delete(fn)}}
 function apply(patch:Partial<Store>){current={...current,...patch};subs.forEach(f=>f())}
-export const useFields=()=>useSyncExternalStore(listen,()=>current.fields,()=>initial.fields)
-export const usePanel=()=>useSyncExternalStore(listen,()=>current.panel,()=>initial.panel)
-export const setFields=(patch:Partial<FormState>)=>apply({fields:{...current.fields,...patch}})
-export const setRoom=(id:string,rate?:string)=>apply({fields:choose(current.fields,id,rate)})
-export const toggleTopic=(id:string)=>setFields({topics:toggle(current.fields.topics,id)})
+const useFields=()=>useSyncExternalStore(listen,()=>current.fields,()=>initial.fields)
+const usePanel=()=>useSyncExternalStore(listen,()=>current.panel,()=>initial.panel)
+const setFields=(patch:Partial<FormState>)=>apply({fields:{...current.fields,...patch}})
+const setRoom=(id:string,rate?:string)=>apply({fields:choose(current.fields,id,rate,byId)})
+const toggleTopic=(id:string)=>setFields({topics:toggle(current.fields.topics,id)})
 let origin:HTMLElement|null=null
 let pending:(()=>void)|undefined
 let waiting=false
@@ -35,7 +37,7 @@ function finish(){
   leave=gsap.to(el,{opacity:0,y:el.classList.contains('menu-sheet')?-5:7,duration:.14,ease:'power1.in',onComplete:applyClose})
  }else applyClose()
 }
-export function show(p:Panel){
+function show(p:Panel){
  if(waiting)return
  if(!current.panel){
   origin=document.activeElement as HTMLElement
@@ -46,7 +48,7 @@ export function show(p:Panel){
  }
  apply({panel:p})
 }
-export function hide(then?:()=>void){
+function hide(then?:()=>void){
  if(waiting)return
  if(!current.panel){then?.();return}
  pending=then
@@ -56,7 +58,7 @@ export function hide(then?:()=>void){
   window.setTimeout(()=>{if(waiting)finish()},650)
  }else finish()
 }
-export function jump(id:string){
+function jump(id:string){
  const target=document.getElementById(id)
  if(!target)return
  if(target instanceof HTMLDetailsElement)target.open=true
@@ -65,11 +67,14 @@ export function jump(id:string){
  target.focus({preventScroll:true})
  target.scrollIntoView({block:'start'})
 }
-export function select(id:string,rate?:string){
+function select(id:string,rate?:string){
  setRoom(id,rate)
  hide(()=>jump('visit-request'))
 }
-export function occasion(target:string){
+function occasion(target:string){
  if(byId(target))show({id:'details',room:target,index:0})
  else hide(()=>jump('faq-'+target))
+}
+
+return {data,profile,useFields,usePanel,setFields,setRoom,toggleTopic,show,hide,jump,select,occasion}
 }

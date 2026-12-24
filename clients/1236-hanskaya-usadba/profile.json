@@ -1,0 +1,39 @@
+{
+  "brand": "Ханская Усадьба",
+  "branch": "Татарстан, с. Малые Ключи, ул. Центральная, 70",
+  "direction": "Банный отдых в глэмпинге",
+  "offers": [
+    "Баня на территории",
+    "Премиум-баня с чанами"
+  ],
+  "unit": "hour",
+  "lead": "Возле домиков есть баня. Для премиального формата с парением и горячим и холодным чанами нужно пройти через мост. Оба варианта стоит согласовать заранее.",
+  "ask": "В какую баню можно записаться в выбранный день и где встречают гостей?",
+  "features": [
+    "Горячий и холодный чаны",
+    "Парение по записи"
+  ],
+  "terms": [
+    "Точка на карте относится к глэмпингу. Место встречи у премиум-бани уточните отдельно."
+  ],
+  "key": "1236-hanskaya-usadba",
+  "slug": "v404effdf711c21",
+  "hours": null,
+  "map": "https://yandex.com/maps/org/hanskaya_usadba/10722165349/",
+  "format": "visit",
+  "official": "https://glamping.han-usadba.ru/razvlecheniya-glamping-kazan/",
+  "palette": {
+    "action": "#364d3b",
+    "action-over": "#2b3e2f",
+    "coal": "#222c24",
+    "selected": "#364d3b",
+    "focus": "#364d3b",
+    "paper": "#f2f4ec",
+    "panel": "#f7f8f4",
+    "surface": "#edf0e7",
+    "border": "#b0baae",
+    "strong-border": "#8b988b",
+    "inverted": "#fafbf5",
+    "light-action": "#a7b99f"
+  }
+}

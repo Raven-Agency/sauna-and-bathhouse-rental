@@ -1,0 +1,36 @@
+{
+  "key": "988 — Распарье",
+  "brand": "Распарье",
+  "branch": "Казань, Московская, 36/5",
+  "lead": "Здесь можно обсудить собственную парную и купель в отдельном зале. При выборе времени уточните длительность визита и состав группы.",
+  "ask": "Когда можно посетить отдельный зал с парной и купелью?",
+  "direction": "Частный зал русской бани",
+  "offers": [
+    "ВИП-зал"
+  ],
+  "unit": "hour",
+  "slug": "v584a05ce5d78d1",
+  "hours": null,
+  "map": "https://yandex.ru/maps/org/rasparye/96937747163/",
+  "features": [
+    "Купель",
+    "Предварительная запись"
+  ],
+  "terms": [],
+  "logo": "brand.svg",
+  "palette": {
+    "coal": "#374d31",
+    "action": "#3d5736",
+    "action-over": "#2a3c26",
+    "selected": "#374b31",
+    "focus": "#3d5736",
+    "paper": "#f5f6ef",
+    "panel": "#eaece1",
+    "surface": "#fafbf7",
+    "border": "#ccceb9",
+    "strong-border": "#6e7a63",
+    "inverted": "#fcfaf6",
+    "light-action": "#f7f8f2"
+  },
+  "official": "https://rasparye.ru"
+}

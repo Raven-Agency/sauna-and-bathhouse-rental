@@ -1,0 +1,33 @@
+{
+  "key": "989 — Казанский Банный комплекс",
+  "brand": "Казанский Банный комплекс",
+  "branch": "Казань, жилой массив Брикетный, 12-я Кадышевская, 1",
+  "lead": "В комплексе есть семейные номера. Их условия отличаются от посещения общих отделений: запросите вариант для своей компании.",
+  "ask": "Какой семейный номер свободен в выбранное время и что входит в аренду?",
+  "direction": "Семейные банные номера",
+  "offers": [
+    "Семейный банный номер"
+  ],
+  "unit": "hour",
+  "slug": "vc0ae2b8ea79051",
+  "hours": null,
+  "map": "https://yandex.ru/maps/org/kazanskiy_banny_kompleks/5893180396/",
+  "features": [],
+  "terms": [],
+  "logo": "brand.svg",
+  "palette": {
+    "coal": "#05453f",
+    "action": "#034e47",
+    "action-over": "#053631",
+    "selected": "#0b443e",
+    "focus": "#034e47",
+    "paper": "#eef2e8",
+    "panel": "#e0e7d7",
+    "surface": "#f7f9f4",
+    "border": "#d2d5cb",
+    "strong-border": "#4d756c",
+    "inverted": "#fcfaf6",
+    "light-action": "#f2f5ed"
+  },
+  "official": "https://kazanskiybk.ru"
+}

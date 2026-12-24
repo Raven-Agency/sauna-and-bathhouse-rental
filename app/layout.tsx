@@ -6,8 +6,7 @@ import './responsive.css'
 import './motion/stills.css'
 import './motion/motion.css'
 import './motion/optics.css'
-import {ArrivalScript,Airlock} from './motion/Airlock'
-import {Motion} from './motion/Motion'
+import {ArrivalScript} from './motion/Airlock'
 import {project} from './catalog'
 
 const onest=localFont({src:'./fonts/onest.woff2',variable:'--display',display:'swap',weight:'400 500',adjustFontFallback:false})
@@ -20,6 +19,6 @@ export const metadata:Metadata={
 }
 export default function RootLayout({children}:{children:React.ReactNode}){
  return <html lang="ru" className={onest.variable+' '+golos.variable} suppressHydrationWarning>
-  <head><ArrivalScript/></head><body><Airlock/>{children}<Motion/></body>
+  <head><ArrivalScript/></head><body>{children}</body>
  </html>
 }

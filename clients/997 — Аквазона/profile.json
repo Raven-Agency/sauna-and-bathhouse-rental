@@ -1,0 +1,34 @@
+{
+  "key": "997 — Аквазона",
+  "brand": "Аквазона",
+  "branch": "Казань, Степана Халтурина, 16А",
+  "lead": "В отделении на Степана Халтурина можно арендовать зал с финской сауной.",
+  "ask": "Как забронировать зал на Степана Халтурина и что входит в аренду?",
+  "direction": "Зал сауны для компании",
+  "offers": [
+    "Финская сауна на Халтурина"
+  ],
+  "unit": "hour",
+  "slug": "vd95cfde47abb98",
+  "hours": null,
+  "map": "https://yandex.ru/maps/org/akvazona/229989489416/",
+  "features": [
+    "Финская парная"
+  ],
+  "terms": [],
+  "logo": "brand.svg",
+  "palette": {
+    "coal": "#101d36",
+    "action": "#101f3c",
+    "action-over": "#0d182a",
+    "selected": "#152136",
+    "focus": "#101f3c",
+    "paper": "#f3f6fa",
+    "panel": "#e8ecf1",
+    "surface": "#f9fbfd",
+    "border": "#d0d1d0",
+    "strong-border": "#545a66",
+    "inverted": "#fcfaf6",
+    "light-action": "#f6f8fb"
+  }
+}

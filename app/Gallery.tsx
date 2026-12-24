@@ -1,22 +1,26 @@
 'use client'
 import {useState,useRef} from 'react'
-import {byId,rateText,minimum,slots,project,type Bath} from './catalog'
+import {rateText,minimum,slots,type Bath} from './catalog'
 import {Frame} from './motion/Frame'
 import {Fold,Sheet} from './Actions'
 import {Icon,Arrow,Note} from './Marks'
-import {select,usePanel} from './store'
+import {useScope} from './ProfileScope'
 
 export function GalleryLayer(){
+ const {usePanel,data:{byId}}=useScope()
+
  const p=usePanel()
  if(p?.id!=='details')return null
  const bath=byId(p.room)
  return bath?<Gallery key={bath.id} bath={bath} first={p.index}/>:null
 }
 function Gallery({bath,first}:{bath:Bath;first:number}){
+ const {select,profile,data:{project}}=useScope()
+
  const [display,setDisplay]=useState(first),[index,setIndex]=useState(first),start=useRef<[number,number]>([0,0])
  const scene=bath.photos[index],total=bath.photos.length,price=bath.rates[0]
  const shift=(by:number)=>setIndex(i=>Math.max(0,Math.min(i+by,total-1)))
- return <Sheet id="bath-details" title={bath.kind} label={'Зал «'+bath.name+'»'} style="detail-sheet">
+ return <Sheet id="bath-details" title={bath.kind} label={(profile?.format&&profile.format!=='rental-platform'?'Вариант «':'Зал «')+bath.name+'»'} style="detail-sheet">
   <div className="detail-grid" onKeyDown={e=>{if(e.key==='ArrowRight')shift(1);if(e.key==='ArrowLeft')shift(-1)}}>
    <figure id="room-gallery" aria-label="Галерея" tabIndex={0}
     onTouchStart={e=>{start.current=[e.touches[0].clientX,e.touches[0].clientY]}}
@@ -31,11 +35,11 @@ function Gallery({bath,first}:{bath:Bath;first:number}){
    </figure>
    <div className="room-info">
     <h2>{bath.name}</h2><p>{bath.lead}</p>
-    <dl className="numbers"><div><dt>За столом</dt><dd>{bath.table}</dd></div><div><dt>В парной</dt><dd>{bath.steam}</dd></div><div><dt>На ночь</dt><dd>{bath.beds||'Нет'}</dd></div></dl>
+    {profile?.format==='spa-visit'?<><small>Запрос об условиях визита, не бронирование помещения.</small><dl className="numbers"><div><dt>Формат</dt><dd>Визит</dd></div><div><dt>Время</dt><dd>Уточнить</dd></div><div><dt>Тариф</dt><dd>Уточнить</dd></div></dl></>:<>{profile&&<small>* Вместимость, места и сумма ниже иллюстрируют интерфейс и не подтверждены площадкой.</small>}<dl className="numbers"><div><dt>За столом</dt><dd>{bath.table}</dd></div><div><dt>В парной</dt><dd>{bath.steam}</dd></div><div><dt>На ночь</dt><dd>{bath.beds||'Нет'}</dd></div></dl></>}
     <Fold id="conditions" limit={slots.conditions} label="Ещё условия" className="ticks">{bath.conditions.map(c=><span key={c}><Icon id="tick"/>{c}</span>)}</Fold>
     {price&&<div className="room-price"><strong>{rateText(price)}</strong> · {minimum(price)}<p>{price.caption}</p>
     {price.origin==='illustrative'&&<small>{project.priceNote}</small>}</div>}
-    <button className="pill dark" onClick={()=>select(bath.id)}>Выбрать этот зал <Arrow/></button>
+    <button className="pill dark" onClick={()=>select(bath.id)}>{profile?.format&&profile.format!=="rental-platform"?"Выбрать этот вариант":"Выбрать этот зал"} <Arrow/></button>
    </div>
   </div>
   <Note id="bath-details"/>

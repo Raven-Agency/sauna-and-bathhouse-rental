@@ -1,0 +1,43 @@
+{
+  "key": "1231-maximus-progressive",
+  "brand": "Maximus Progressive",
+  "branch": "Казань, ул. Минская, 9",
+  "direction": "Банный комплекс клуба",
+  "offers": [
+    "Финская сауна",
+    "Хаммам",
+    "Соляная комната"
+  ],
+  "features": [
+    "Хаммам",
+    "Финская сауна",
+    "Соляная комната"
+  ],
+  "lead": "После тренировки в клубе на Минской можно зайти в банный комплекс. Для гостевого визита стоит заранее уточнить доступ в каждую зону.",
+  "ask": "Входит ли банный комплекс в гостевой визит и какие зоны будут доступны в выбранный день?",
+  "terms": [
+    "Гостевой визит относится к фитнес-клубу. Сауна, хаммам и соляная комната не заявлены как отдельные помещения в аренду."
+  ],
+  "map": "https://yandex.com/maps/org/maximus_progressive/1032728504/",
+  "official": "https://fcmaximusprogressive.ru/",
+  "format": "spa-visit",
+  "unit": "hour",
+  "hours": null,
+  "slug": "v11cfab9ea295af",
+  "logo": "official",
+  "palette": {
+    "action": "#17616a",
+    "action-over": "#13575d",
+    "coal": "#202324",
+    "selected": "#13575d",
+    "focus": "#17616a",
+    "paper": "#f0f5f4",
+    "panel": "#fafafa",
+    "surface": "#f0f5f4",
+    "border": "#999090",
+    "strong-border": "#837679",
+    "inverted": "#fdfafc",
+    "light-action": "#83cbce"
+  },
+  "phone": "+7 (843) 208-60-60"
+}

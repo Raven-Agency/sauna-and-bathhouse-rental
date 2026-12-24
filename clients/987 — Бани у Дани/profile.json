@@ -1,0 +1,35 @@
+{
+  "key": "987 — Бани у Дани",
+  "brand": "Бани у Дани",
+  "branch": "Казань, Туфана Миннуллина, 14/56",
+  "lead": "У оператора «Бани у Дани» в комплексе «Туган Авылым» есть отдельное пространство на втором этаже. Первый и последующие часы рассчитываются по-разному.",
+  "ask": "Сколько стоит встреча на втором этаже с учётом разной стоимости часов?",
+  "direction": "Баня только для вас",
+  "offers": [
+    "Баня на втором этаже"
+  ],
+  "unit": "hour",
+  "slug": "v89a2682051da61",
+  "hours": null,
+  "map": "https://yandex.ru/maps/org/bani_u_dani/219769970167/",
+  "features": [
+    "Бассейн"
+  ],
+  "terms": [],
+  "logo": "brand.svg",
+  "palette": {
+    "coal": "#5a231d",
+    "action": "#67251f",
+    "action-over": "#451c17",
+    "selected": "#572520",
+    "focus": "#67251f",
+    "paper": "#faf2ec",
+    "panel": "#f2e6dd",
+    "surface": "#fdf9f6",
+    "border": "#d8c6bb",
+    "strong-border": "#865d56",
+    "inverted": "#fcfaf6",
+    "light-action": "#fbf5f1"
+  },
+  "official": "https://baniudani.ru"
+}

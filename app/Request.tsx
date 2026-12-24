@@ -1,8 +1,8 @@
 'use client'
 import {useState,useRef,useEffect,type RefObject} from 'react'
-import {baths,byId,currency,mainCopy,minimum,noteTopics,project,rateText} from './catalog'
+import {currency,minimum,rateText} from './catalog'
 import {inspect,isoDate,summary,type FormState} from './logic'
-import {hide,jump,setFields,setRoom,show,toggleTopic,useFields,usePanel} from './store'
+import {useScope} from './ProfileScope'
 import {Arrow,Icon,Note} from './Marks'
 import {Channels,Sheet} from './Actions'
 
@@ -15,8 +15,10 @@ function useToday(){
  return today
 }
 function VisitFields(){
+ const {useFields,setFields,setRoom,profile,data:{baths,byId,project}}=useScope()
+
  const s=useFields(),today=useToday(),room=byId(s.room)
- const {rate,notices,total,problems}=inspect(s,new Date())
+ const {rate,notices,total,problems}=inspect(s,new Date(),byId)
  const [touched,setTouched]=useState(false)
  const key='visit-'
  const validate=()=>setTouched(true)
@@ -36,7 +38,7 @@ function VisitFields(){
    <span className="unit-field"><input {...props('duration')} inputMode="numeric" pattern="[1-9][0-9]{0,2}" placeholder={rate?minimum(rate):'Пока не знаю'}/>
     {!rate&&<select aria-label="Единица срока" id={key+'unit'} value={s.unit} onChange={e=>setFields({unit:e.target.value==='hour'?'hour':'day',duration:''})}><option value="hour">ч</option><option value="day">сут.</option></select>}
    </span><Problem id={key+'duration-problem'} text={problems.duration}/></label>
-  <label className="wide-field">Баня и тариф
+  <label className="wide-field">{profile?.format&&profile.format!=="rental-platform"?"Вариант и условия":"Баня и тариф"}
    <select id={key+'room'} value={s.room} onChange={e=>setRoom(e.target.value)}>
     <option value="">Помогите подобрать</option>{baths.map(b=><option key={b.id} value={b.id}>{b.name}{b.rates.length===1?' · '+rateText(b.rates[0]):''}</option>)}
    </select></label>
@@ -45,17 +47,19 @@ function VisitFields(){
   {room&&room.rates.length>1&&<label className="full-field">Вариант аренды<select value={s.rate} onChange={e=>setRoom(room.id,e.target.value)}>{room.rates.map(r=><option value={r.id} key={r.id}>{r.caption} · {rateText(r)}</option>)}</select></label>}
  </div>
  <div className="conditions" aria-live="polite">
- {rate&&<p>{rate.caption}. {minimum(rate)}. {total?'Всего за зал: '+currency(total)+'. ':'Стоимость уточним. '}{project.priceNote}</p>}
+ {rate&&<p>{rate.caption}. {minimum(rate)}. {total?(profile?.format&&profile.format!=='rental-platform'?'Бюджет в примере: ':'Всего за зал: ')+currency(total)+'. ':'Стоимость уточним. '}{project.priceNote}</p>}
  {notices.map(q=><p key={q}><Icon id="note"/> {q}</p>)}
  {notices.length>0&&<p>Измените выбор или оставьте вопрос в сообщении.</p>}
  </div>
  </>
 }
 export function Inquiry(){
+ const {useFields,setFields,show,toggleTopic,data:{byId,noteTopics,project}}=useScope()
+
  const s=useFields()
  return <form id="request-form" autoComplete="off" onSubmit={e=>{
   e.preventDefault()
-  const problem=Object.keys(inspect(s,new Date()).problems)[0]
+  const problem=Object.keys(inspect(s,new Date(),byId).problems)[0]
   if(problem){document.getElementById('visit-'+problem)?.focus();return}
   show({id:'message',channel:project.contacts.channels[0].id})
  }}>
@@ -83,15 +87,18 @@ function Copy({source,text}:{source:RefObject<HTMLTextAreaElement|null>;text:str
 }
 type Draft={source:string;text:string}
 function Message({fields:s,channel,draft,edit}:{fields:FormState;channel:string;draft:Draft;edit:(d:Draft)=>void}){
+ const {hide,jump,profile,data:{byId,mainCopy,project,noteTopics}}=useScope()
+
  const [chosen,setChosen]=useState(channel)
- const source=summary(s,new Date())
+ const selected=byId(s.room)
+ const source=profile?['Здравствуйте, '+profile.brand+'!',selected?.origin==='verified'?'Интересует: '+selected.name+'.':'Помогите подобрать формат посещения.',s.guests?'Гостей: '+s.guests+'.':'Число гостей уточним.',s.date?'Дата: '+s.date+'.':'Дату уточним.',s.time?'Время: '+s.time+'.':'',s.duration?'Желаемый срок: '+s.duration+(s.unit==='day'?' сут.':' ч.'):'',profile.ask,...s.topics.map(t=>noteTopics.find(x=>x.id===t)?.ask).filter(v=>v!==profile.ask),s.notes.trim(),profile.format==='rental-platform'?'Прошу уточнить доступность и стоимость дома у собственника. Это запрос, не бронирование.':'Подтвердите, пожалуйста, возможность посещения и стоимость. Это запрос, не бронь.'].filter(Boolean).join('\n'):summary(s,new Date())
  const matching=draft.source===source
  const text=matching?draft.text:source
  const area=useRef<HTMLTextAreaElement>(null)
- const problems=Object.keys(inspect(s,new Date()).problems)
+ const problems=Object.keys(inspect(s,new Date(),byId).problems)
  return <Sheet id="message-sheet" title="Текст запроса" label={mainCopy.message} style="message-sheet">
   <h2>{mainCopy.message}</h2>
-  <p>Выберите канал и скопируйте текст. В демо нет получателя.</p>
+  <p>{profile?"Сначала скопируйте текст. Кнопки мессенджеров показывают формат черновика и ничего не отправляют.":"Выберите канал и скопируйте текст. В демо нет получателя."}</p>
   <Channels inSheet selected={chosen} onSelect={setChosen}/>
   <label>Черновик для {project.contacts.channels.find(c=>c.id===chosen)?.label}
    <textarea id="editable-draft" ref={area} rows={8} value={text} onChange={e=>edit({source,text:e.target.value})}/>
@@ -101,13 +108,15 @@ function Message({fields:s,channel,draft,edit}:{fields:FormState;channel:string;
   {!text.trim()&&<p role="alert">Введите текст сообщения.</p>}
   <p className="sent">Ничего не отправлено. Это не бронь.</p>
   <div className="dialog-actions">
-   <Copy source={area} text={text}/>
+   <Copy source={area} text={text}/>{profile&&(profile.map||profile.official)&&<a className="pill line" href={profile.map||profile.official} target="_blank" rel="noopener noreferrer">Контакты площадки <Icon id="up"/></a>}
    <button type="button" className="pill line" onClick={()=>hide(problems.length?()=>jump('visit-request'):undefined)}><Icon id="left"/>Назад</button>
   </div>
   <Note id="message-sheet" price/>
  </Sheet>
 }
 export function Messaging(){
+ const {useFields,usePanel}=useScope()
+
  const p=usePanel(),s=useFields()
  const [draft,setDraft]=useState<Draft>({source:'',text:''})
  if(p?.id==='message')return <Message fields={s} channel={p.channel} draft={draft} edit={setDraft}/>

@@ -30,7 +30,7 @@ type DemoEntry={id:string}
 function demos<T extends DemoEntry>(r:T[]): (T&Entry)[]{ return r.map(x=>({...x,origin:'illustrative'})) }
 export type Unit='hour'|'day'
 export type Theme='lipa'|'kamen'|'bor'
-export type Rate=Entry&{amount:number|null;min:number;unit:Unit;caption:string}
+export type Rate=Entry&{amount:number|null;min:number;unit:Unit;basis?:"guest-visit"|"guest-day"|"guest-entry";caption:string}
 export type Bath=Entry&{
  name:string;kind:string;art:Theme;table:number;steam:number;beds:number;
  rates:Rate[];photos:{id:string;title:string;src:string;origin:Origin}[];
@@ -57,8 +57,8 @@ const bathExamples:Bath[]=demos<Omit<Bath,'origin'>>([
 export const baths=collection<Bath>([],bathExamples,slots.baths)
 export const byId=(id:string)=>baths.find(x=>x.id===id)
 export const currency=(n:number)=>n.toLocaleString('ru-RU',{maximumFractionDigits:2})+' ₽'
-export const rateText=(r:Rate)=>r.amount==null?'Уточнить стоимость':currency(r.amount)+(r.unit==='hour'?' / ч':' / сутки')
-export const minimum=(r:Rate)=>r.unit==='day'?(r.min===1?'24 часа':'От '+r.min+' сут.'):'От '+r.min+' ч'
+export const rateText=(r:Rate)=>r.amount==null?'Уточнить стоимость':currency(r.amount)+(r.basis==='guest-entry'?' / гость за визит':r.basis==='guest-visit'?' / гость за 3 ч':r.basis==='guest-day'?' / гость в сутки':r.unit==='hour'?' / ч':' / сутки')
+export const minimum=(r:Rate)=>r.basis==='guest-entry'?'Пример на 1 гостя':r.basis==='guest-visit'?'Пример на 3 ч':r.unit==='day'?(r.min===1?'24 часа':'От '+r.min+' сут.'):'От '+r.min+' ч'
 export const occasions=demos([
  {id:'duo',title:'Для двоих',sub:'Парная в «Липе»',icon:'pair',target:'lipa'},
  {id:'friends',title:'С друзьями',sub:'Сауна «Камень»',icon:'table',target:'kamen'},

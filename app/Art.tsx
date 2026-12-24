@@ -4,16 +4,16 @@ import {efficient} from './efficient'
 import {artSizes} from './art-sizes'
 import {editioned} from './art-delivery'
 import {project,type Theme} from './catalog'
-type Props={art:string;slot?:string;role?:string;sizes?:string;alt?:string;early?:boolean;priority?:boolean;support?:boolean}
-export function Art({art,slot,role='',sizes='100vw',alt='',early=false,priority=false,support=false}:Props){
+type Props={source?:string;art:string;slot?:string;role?:string;sizes?:string;alt?:string;early?:boolean;priority?:boolean;support?:boolean}
+export function Art({source,art,slot,role='',sizes='100vw',alt='',early=false,priority=false,support=false}:Props){
  const vector=['brand','brand-foot','headline','poster'].includes(art)
  const dimensions=artSizes[art]
  if(!dimensions)return <span className="art-missing">Изображение уточняется</span>
  return <span data-object={slot??art} className={'placement '+role+(support?' supported':'')}>
   <span className="object" data-plane={slot??art}>
    {support&&<><span className="pool" data-effect="bounce"/><span className="shadow" data-effect="contact"/></>}
-   <Image src={editioned('/art/'+(art==='poster'?'poster-type':art)+(vector?'.svg':efficient.includes(art)?'.avif':'.webp'))} width={dimensions[0]} height={dimensions[1]} alt={alt} sizes={sizes}
-   unoptimized={dimensions.length===2} preload={priority} fetchPriority={priority?'high':undefined} loading={priority?undefined:early?'eager':'lazy'} draggable={false}/>
+   <Image src={source??editioned('/art/'+(art==='poster'?'poster-type':art)+(vector?'.svg':efficient.includes(art)?'.avif':'.webp'))} width={dimensions[0]} height={dimensions[1]} alt={alt} sizes={sizes}
+   unoptimized={!!source||dimensions.length===2} preload={priority} fetchPriority={priority?'high':undefined} loading={priority?undefined:early?'eager':'lazy'} draggable={false}/>
    {art==='bor-hero'&&role==='hero-house'&&<EveningLight/>}
    {art==='poster'&&<svg aria-hidden="true" className="sign-stop" xmlns="http://www.w3.org/2000/svg" width="1404.000000" height="317.000000" viewBox="0 0 1404.000000 317.000000" preserveAspectRatio="xMidYMid meet"><g transform="translate(0.000000,317.000000) scale(0.100000,-0.100000)" fill="#fefefe" stroke="none"><path d="M13480 911 c-205 -65 -326 -256 -290 -460 32 -183 161 -312 344 -344 324 -55 576 290 431 590 -86 179 -300 274 -485 214z"/></g></svg>}
   </span>
@@ -21,7 +21,7 @@ export function Art({art,slot,role='',sizes='100vw',alt='',early=false,priority=
 }
 const full='(max-width: 700px) 118vw, 100vw'
 const inward='(max-width: 700px) 29vw, 22vw'
-export function Landscape(){
+export function Landscape({slug}:{slug?:string}={}){
  return <div className="scene forest" data-scene="hero-landscape" aria-hidden="true">
   <Art art="sky" role="sky cover" sizes={full} early/>
   <Art art="valley" role="valley cover" sizes={full} priority/>
@@ -33,19 +33,19 @@ export function Landscape(){
   <Art art="spruce" slot="right-sapling" role="right-sapling" sizes="(max-width: 700px) 25vw, 20vw" early/>
   <Art art="spruce" role="spruce" sizes={inward} early/>
   <Art art="stone" role="stone cover" sizes={full} priority/>
-  <Art art="poster" role="poster" sizes="92vw" early/>
+  <Art art="poster" source={slug?"/client-art/"+slug+"/poster.svg":undefined} role="poster" sizes="92vw" early/>
   <Art art="bor-hero" role="hero-house" sizes="(max-width:700px) 96vw, 66vw" early support/>
   <Art art="boulder" role="boulder" sizes={inward} early support/>
   <Art art="brush" role="brush" sizes={inward} early support/>
   <span data-plane="type-shelter" className="shelter"/>
  </div>
 }
-export function Brand({footer=false}:{footer?:boolean}){
- return <a className="brand" href="#hero" aria-label={project.brand+' — к началу'}><Art art={footer?'brand-foot':'brand'} alt={project.brand} sizes="110px" early={!footer}/></a>
+export function Brand({footer=false,slug,name}:{footer?:boolean;slug?:string;name?:string}){
+ return <a className="brand" href="#hero" aria-label={(name??project.brand)+' — к началу'}><Art art={footer?'brand-foot':'brand'} source={slug?'/client-art/'+slug+(footer?'/foot.svg':'/brand.svg'):undefined} alt={name??project.brand} sizes="110px" early={!footer}/></a>
 }
 const wide='(max-width:700px) 96vw, (max-width:1120px) 55vw, 42vw'
-export function Courtyard(){
- return <div className="scene courtyard" data-scene="yard" role="img" aria-label="Иллюстрация двора дома «Бор». Перед террасой два кресла у огня">
+export function Courtyard({client=false}:{client?:boolean}={}){
+ return <div className="scene courtyard" data-scene="yard" role="img" aria-label={client?"Иллюстрация двора, не фотография площадки":"Иллюстрация двора дома «Бор». Перед террасой два кресла у огня"}>
   <Art art="clearing" role="cover" sizes={wide}/>
   <Art art="spruce" role="fir" sizes="18vw"/>
   <Art art="bor" role="back-house" sizes={wide} support/>
