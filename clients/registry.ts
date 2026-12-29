@@ -61,10 +61,14 @@ import s1235 from "./1235-wellness-time/profile.json"
 import new1214 from "./1214-dom-v-ilinskom/profile.json"
 import previous from "./legacy-routes.json"
 import new1222 from "./1222-kamskie-prostory-plyus/profile.json"
-const profiles=[new1222,new1214,s1235,s1231,s1217,s998,n976,n1099,n1212,n1220,n1224,n1225,n1233,n1236,c46,c45,c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15,c16,c17,c18,c19,c20,c21,c22,c23,c24,c25,c26,c27,c28,c29,c30,c31,c32,c33,c34,c35,c36,c37,c38,c39,c40,c41,c42,c43,c44] as Profile[]
+import n1218 from "./1218-banya-na-kolesakh/profile.json"
+import n1226 from "./1226-bani-u-sani/profile.json"
+import n1232 from "./1232-tatar-munchasy/profile.json"
+import duplicates from "./duplicate-routes.json"
+const profiles=[n1218,n1226,n1232,new1222,new1214,s1235,s1231,s1217,s998,n976,n1099,n1212,n1220,n1224,n1225,n1233,n1236,c46,c45,c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15,c16,c17,c18,c19,c20,c21,c22,c23,c24,c25,c26,c27,c28,c29,c30,c31,c32,c33,c34,c35,c36,c37,c38,c39,c40,c41,c42,c43,c44] as Profile[]
 // A legacy URL is an explicit alias, never a filesystem lookup. Preserve the
 // existing profile files verbatim; only the routed projection receives its new key.
-export const legacyRoutes=new Map<string,string>(Object.entries(previous))
+export const legacyRoutes=new Map<string,string>(Object.entries({...previous,...duplicates}))
 const map=new Map(profiles.map(p=>{
  const key=legacyRoutes.get(p.key)??p.key
  return [key,key===p.key?p:{...p,key}] as const

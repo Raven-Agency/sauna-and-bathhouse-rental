@@ -46,6 +46,16 @@
 .hero-house .shadow{height:13%;bottom:-3.5%;left:-3%;right:-2%;background:radial-gradient(ellipse,#000 4%,#0a0907ef 48%,transparent 74%)}
 .hero-house .pool{height:32%;bottom:-20%;background:radial-gradient(ellipse 20% 29% at 65% 36%,#fec887a3,transparent),radial-gradient(ellipse 19% 23% at 20% 43%,#fead5759,transparent),radial-gradient(ellipse 12% 45% at 56% 59%,#e8883e77,transparent);mix-blend-mode:screen;opacity:.76}
 .hero-house .object:before{content:"";position:absolute;inset:88% 5% -3% 3%;background:linear-gradient(175deg,transparent 6%,#030302ad 28%,transparent 83%);clip-path:polygon(0 20%,97% 5%,91% 78%,52% 96%,0 43%)}
+.hero-photo .object{aspect-ratio:1983/746;overflow:hidden;border-radius:var(--radius);background:#292826;box-shadow:0 12px 38px #05070680}
+.hero-photo .object:before{content:none}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(.9)}
+.hero-photo .object:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090b0b80,transparent 36%),linear-gradient(0deg,#10131235,transparent 26%);pointer-events:none}
+.hero-illustration .object:before{content:none}
+.hero-illustration .pool{opacity:.42}
+[data-brand-palette] .forest:after{content:"";position:absolute;inset:0;z-index:6;background:var(--action);mix-blend-mode:color;opacity:.19;pointer-events:none}
+.hero-visual-caption{position:absolute;right:6%;bottom:21.5%;font-size:clamp(10px,.65vw,12px);padding:.35em .65em;color:#fefefe;background:#161918b3;border-radius:4px;pointer-events:none;z-index:2}
+@media(min-width:1121px){.forest .hero-photo{left:36%;width:57%;right:auto}}
+@media(max-width:700px){.hero-visual-caption{top:38%;bottom:auto;right:6%;max-width:88%;text-align:right}}
 .forest .boulder{width:25.2%;right:-1.85%;bottom:13.8%;filter:brightness(.78)}
 .forest .brush{width:31%;left:-6%;bottom:14%;filter:brightness(.72)}
 .forest .shelter{position:absolute;inset:0;background:linear-gradient(180deg,#1018219e,transparent 10%,transparent 72%,#070a0c95 98%),
@@ -81,6 +91,8 @@
 .bor .cover img{object-position:center 5%}
 .bor .tree{width:19%;right:-3%;bottom:18%}
 .gallery-room{aspect-ratio:1.55;border-radius:var(--radius)}
+.bath-card .source-card{aspect-ratio:2.34;border-radius:var(--radius) var(--radius) 0 0;width:100%}
+.bath-card .source-caption{display:block;color:var(--muted);font-size:var(--small);padding:.35rem 0}
 .room .shell img{object-position:50% 55%}
 .room .stove{width:24%;bottom:11%;right:12%}
 .room .bucket{width:12%;bottom:19%;left:25%}

@@ -35,7 +35,7 @@ function Gallery({bath,first}:{bath:Bath;first:number}){
    </figure>
    <div className="room-info">
     <h2>{bath.name}</h2><p>{bath.lead}</p>
-    {profile?.format==='spa-visit'?<><small>Запрос об условиях визита, не бронирование помещения.</small><dl className="numbers"><div><dt>Формат</dt><dd>Визит</dd></div><div><dt>Время</dt><dd>Уточнить</dd></div><div><dt>Тариф</dt><dd>Уточнить</dd></div></dl></>:<>{profile&&<small>* Вместимость, места и сумма ниже иллюстрируют интерфейс и не подтверждены площадкой.</small>}<dl className="numbers"><div><dt>За столом</dt><dd>{bath.table}</dd></div><div><dt>В парной</dt><dd>{bath.steam}</dd></div><div><dt>На ночь</dt><dd>{bath.beds||'Нет'}</dd></div></dl></>}
+    {profile?.format==='spa-visit'||profile?.format==='master'||profile?.format==='delivery'?<><small>Запрос об условиях, не подтверждение заказа.</small><dl className="numbers"><div><dt>Формат</dt><dd>{profile.format==='delivery'?'Доставка':profile.format==='master'?'Парение':'Визит'}</dd></div><div><dt>Время</dt><dd>Уточнить</dd></div><div><dt>Тариф</dt><dd>Уточнить</dd></div></dl></>:<>{profile&&<small>* Вместимость, места и сумма ниже иллюстрируют интерфейс и не подтверждены площадкой.</small>}<dl className="numbers"><div><dt>За столом</dt><dd>{bath.table}</dd></div><div><dt>В парной</dt><dd>{bath.steam}</dd></div><div><dt>На ночь</dt><dd>{bath.beds||'Нет'}</dd></div></dl></>}
     <Fold id="conditions" limit={slots.conditions} label="Ещё условия" className="ticks">{bath.conditions.map(c=><span key={c}><Icon id="tick"/>{c}</span>)}</Fold>
     {price&&<div className="room-price"><strong>{rateText(price)}</strong> · {minimum(price)}<p>{price.caption}</p>
     {price.origin==='illustrative'&&<small>{project.priceNote}</small>}</div>}

@@ -2,19 +2,53 @@
   "key": "984 — Огранка СПА",
   "brand": "Ogranka SPA",
   "branch": "Казань, Меридианная, 11А",
-  "lead": "В спа-комплексе есть отдельное пространство «Африканская саванна» с хаммамом. При согласовании уточните вариант с джакузи и включённые процедуры.",
-  "ask": "Можно ли выбрать аренду пространства с хаммамом и джакузи без других процедур?",
-  "direction": "Отдых в хаммаме",
+  "lead": "Выберите индивидуальный SPA-зал и обсудите состав процедур для себя или небольшой компании. Формат и длительность согласуются заранее.",
+  "ask": "Какие SPA-программы доступны на выбранную дату?",
+  "direction": "Индивидуальный SPA-отдых",
   "offers": [
     "Африканская саванна"
   ],
   "unit": "hour",
-  "slug": "v3d74aab0807d45",
+  "slug": "r2-984-ogranka-spa",
   "hours": null,
   "map": null,
   "features": [
-    "Хаммам"
+    "Индивидуальный SPA-зал",
+    "Хаммам",
+    "Гидромассаж"
   ],
   "terms": [],
-  "official": "https://ogranka-spa.ru"
+  "official": "https://ogranka-spa.ru",
+  "format": "visit",
+  "phone": "+7 (992) 252-84-91",
+  "palette": {
+    "coal": "#35332c",
+    "action": "#504c3e",
+    "action-over": "#3c392f",
+    "selected": "#4d483b",
+    "focus": "#534e40",
+    "paper": "#f2eee8",
+    "panel": "#e4e0d8",
+    "surface": "#f9f7f3",
+    "border": "#d9d4cc",
+    "strong-border": "#625c50",
+    "inverted": "#fefefe",
+    "light-action": "#e8e3d7"
+  },
+  "logo": "verified-source-mark",
+  "gallery": [
+    {
+      "src": "/client-art/r2-984-ogranka-spa/photo-1.webp",
+      "title": "Фото из материалов компании"
+    },
+    {
+      "src": "/client-art/r2-984-ogranka-spa/photo-2.webp",
+      "title": "Фото из материалов компании"
+    },
+    {
+      "src": "/client-art/r2-984-ogranka-spa/photo-3.webp",
+      "title": "Фото из материалов компании"
+    }
+  ],
+  "heroIllustration": "/variant-art/v1/indoor-sauna.webp"
 }

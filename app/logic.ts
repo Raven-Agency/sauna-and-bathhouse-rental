@@ -20,9 +20,11 @@ export function inspect(s:FormState,now:Date,lookup:(id:string)=>Bath|undefined=
  if(!problems.date&&s.time&&s.date===isoDate(now)&&s.time<now.toTimeString().slice(0,5))problems.time='Выберите время позже или другую дату.'
  const notices=[]
  if(rate&&rate.basis!=='guest-entry'&&length>0&&length<rate.min)notices.push('Срок короче минимума. Возможна ли аренда на это время?')
- if(bath&&rate?.basis!=='guest-entry'&&guests>bath.table)notices.push('Гостей больше, чем мест. Какой вариант подойдёт всей компании?')
- if(bath&&s.unit==='day'&&guests>bath.beds&&guests<=bath.table)notices.push('Уточните, пожалуйста, условия ночёвки: гостей больше, чем спальных мест.')
- const total=rate?.amount&&(length||rate.basis==='guest-entry')&&guests&&!notices.length&&!Object.keys(problems).length?(rate.basis==='guest-entry'?rate.amount*guests:rate.basis==='guest-visit'?(length===3?rate.amount*guests:null):rate.basis==='guest-day'?rate.amount*length*guests:rate.amount*length):null
+ if(rate?.basis==='group-visit'&&length>rate.min)notices.push('Пример рассчитан на фиксированную программу. Уточните стоимость продления.')
+ if(bath&&rate?.basis!=='guest-entry'&&!rate?.openCapacity&&guests>bath.table)notices.push('Гостей больше, чем мест. Какой вариант подойдёт всей компании?')
+ if(bath&&s.unit==='day'&&rate?.requiresBeds!==false&&guests>bath.beds&&guests<=bath.table)notices.push('Уточните, пожалуйста, условия ночёвки: гостей больше, чем спальных мест.')
+ const extras=rate?.includedGuests!==undefined&&rate.extraGuestAmount!==undefined?Math.max(0,guests-rate.includedGuests)*rate.extraGuestAmount:0
+ const total=rate?.amount&&(length||rate.basis==='guest-entry')&&guests&&!notices.length&&!Object.keys(problems).length?(rate.basis==='guest-entry'?rate.amount*guests:rate.basis==='guest-visit'?(length===3?rate.amount*guests:null):rate.basis==='guest-day'?rate.amount*length*guests:rate.basis==='group-visit'?(length===rate.min?rate.amount+extras:null):(rate.amount+extras)*length):null
  const share=total?total/guests:null
  return {bath,rate,guests,length,problems,notices,total,share}
 }

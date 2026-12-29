@@ -2,35 +2,56 @@
   "key": "991 — Пляж",
   "brand": "ПЛЯЖ",
   "branch": "Казань, Оренбургский Тракт, 170",
-  "lead": "Кроме посещения термального комплекса здесь предусмотрены индивидуальные бани. У такого формата свой вход, парная и комната отдыха.",
-  "ask": "Как арендовать индивидуальную баню с отдельным входом, не покупая обычный билет?",
-  "direction": "Частные бани НУР и САФ",
+  "lead": "Совместите отдых в термальном комплексе с индивидуальной баней. У каждого формата свои условия и длительность; выберите подходящий вариант и составьте запрос.",
+  "ask": "Какова стоимость индивидуальной бани и посещения терм в выбранный день?",
+  "direction": "Термальный отдых и бани",
   "offers": [
-    "Индивидуальная баня"
+    "Аренда индивидуальной бани",
+    "Посещение термального комплекса"
   ],
   "unit": "hour",
-  "slug": "vca3896e4b17202",
+  "slug": "r2-991-plyazh",
   "hours": null,
   "map": "https://yandex.ru/maps/org/plyazh/29943558261/",
   "features": [
-    "Предварительная запись",
+    "Термальный комплекс",
+    "Индивидуальные бани",
     "Хаммам"
   ],
-  "terms": [],
-  "logo": "brand.svg",
+  "terms": [
+    "В сохранённой карте указан диапазон стоимости часа: 4500–6000 ₽. Действующая ставка для конкретного варианта и времени уточняется при запросе."
+  ],
+  "official": "https://plyazh.pro/tickets",
+  "format": "visit",
+  "phone": "+7 (843) 280-07-07",
   "palette": {
-    "coal": "#375869",
-    "action": "#3d6478",
-    "action-over": "#2a4450",
-    "selected": "#375563",
-    "focus": "#3d6478",
-    "paper": "#faf5ee",
-    "panel": "#f3ebe0",
-    "surface": "#fdfaf7",
-    "border": "#d9c7b4",
-    "strong-border": "#6e8188",
-    "inverted": "#fcfaf6",
-    "light-action": "#fbf7f2"
+    "coal": "#1d3840",
+    "action": "#245464",
+    "action-over": "#1d3f4a",
+    "selected": "#23505f",
+    "focus": "#255869",
+    "paper": "#eeefeb",
+    "panel": "#dfe1dd",
+    "surface": "#f8f7f4",
+    "border": "#ced6d6",
+    "strong-border": "#41636c",
+    "inverted": "#fefefe",
+    "light-action": "#e2e4dd"
   },
-  "official": "https://plyazh.pro/tickets"
+  "logo": "verified-source-mark",
+  "gallery": [
+    {
+      "src": "/client-art/r2-991-plyazh/photo-1.webp",
+      "title": "Фото из материалов компании"
+    },
+    {
+      "src": "/client-art/r2-991-plyazh/photo-2.webp",
+      "title": "Фото из материалов компании"
+    },
+    {
+      "src": "/client-art/r2-991-plyazh/photo-3.webp",
+      "title": "Фото из материалов компании"
+    }
+  ],
+  "heroIllustration": "/variant-art/v1/indoor-sauna.webp"
 }

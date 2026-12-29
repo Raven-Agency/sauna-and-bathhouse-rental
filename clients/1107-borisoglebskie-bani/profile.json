@@ -2,33 +2,40 @@
   "key": "1107 — Борисоглебские бани",
   "brand": "Борисоглебские бани",
   "branch": "Казань, Борисоглебское, Школьная, 43",
-  "lead": "Дом с баней в Борисоглебском можно арендовать на сутки. Стоимость отдельных процедур не равна цене аренды дома.",
-  "ask": "Сколько стоит дом на целые сутки и какие процедуры оплачивают отдельно?",
-  "direction": "Аренда банных помещений с купелью",
+  "lead": "В Борисоглебских банях можно обсудить аренду дома с баней для компании и добавить банный чан. Выберите даты и уточните состав отдыха.",
+  "ask": "Свободен ли дом на наши даты и можно ли добавить чан?",
+  "direction": "Дом с баней и чаном",
   "offers": [
     "Дом с баней на сутки"
   ],
   "unit": "day",
-  "slug": "v576b918dece731",
+  "slug": "r2-1107-borisoglebskie-bani",
   "hours": "Круглосуточно",
   "map": "https://2gis.ru/kazan/firm/70000001074563205",
   "features": [
+    "Дом с баней",
+    "Банный чан",
     "Предварительная запись"
   ],
   "terms": [],
-  "logo": "brand.svg",
-  "palette": {
-    "coal": "#324e37",
-    "action": "#38583d",
-    "action-over": "#273c2a",
-    "selected": "#334c37",
-    "focus": "#38583d",
-    "paper": "#f9f6ee",
-    "panel": "#f0ece0",
-    "surface": "#fcfbf7",
-    "border": "#d2c8b6",
-    "strong-border": "#6b7a67",
-    "inverted": "#fcfaf6",
-    "light-action": "#faf8f2"
+  "format": "stay",
+  "phone": "+7 (960) 048-04-40",
+  "gallery": [
+    {
+      "src": "/client-art/r2-1107-borisoglebskie-bani/photo-1.webp",
+      "title": "Фото из материалов компании"
+    },
+    {
+      "src": "/client-art/r2-1107-borisoglebskie-bani/photo-2.webp",
+      "title": "Фото из материалов компании"
+    },
+    {
+      "src": "/client-art/r2-1107-borisoglebskie-bani/photo-3.webp",
+      "title": "Фото из материалов компании"
+    }
+  ],
+  "heroPhoto": {
+    "src": "/client-art/r2-1107-borisoglebskie-bani/photo-1.webp",
+    "title": "Фото из материалов компании"
   }
 }

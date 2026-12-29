@@ -2,16 +2,16 @@
   "key": "1215 — Аренда коттеджей посуточно",
   "brand": "Arendalike",
   "branch": "Казань и Татарстан · объявления разных собственников",
-  "lead": "Arendalike помогает подобрать дом для ночёвки. В подборке три объявления из каталога, где прямо указаны баня или сауна. Условия задаёт собственник каждого дома.",
-  "ask": "Какому дому подойдут наши даты и гости, включены ли баня и чан в итоговую цену?",
-  "direction": "Дома с баней на сутки",
+  "lead": "Arendalike помогает подбирать посуточные дома по объявлениям. Сравните варианты, уточните даты и состав компании; условия зависят от собственника.",
+  "ask": "Какие дома с баней подходят для нашей компании на выбранные даты?",
+  "direction": "Коттедж с баней на сутки",
   "offers": [
     "Barcelo — Нагорный",
     "A-frame Пановка",
     "Гостевой Lux"
   ],
   "unit": "day",
-  "slug": "v4ea0e8aaef390b",
+  "slug": "r2-1215-arendalike",
   "hours": null,
   "map": null,
   "features": [
@@ -26,19 +26,23 @@
   ],
   "official": "https://arendalike.ru/search?amenity=2",
   "format": "rental-platform",
-  "palette": {
-    "coal": "#172a46",
-    "action": "#2454bb",
-    "action-over": "#193d89",
-    "selected": "#163b83",
-    "focus": "#1d4ed8",
-    "paper": "#f5f7fb",
-    "panel": "#e9edf6",
-    "surface": "#fbfcfe",
-    "border": "#d7e0f0",
-    "strong-border": "#7590bd",
-    "inverted": "#ffffff",
-    "light-action": "#f3f6fd"
+  "gallery": [
+    {
+      "src": "/client-art/r2-1215-arendalike/photo-1.webp",
+      "title": "Фото из каталога, не подтверждение конкретного объявления"
+    },
+    {
+      "src": "/client-art/r2-1215-arendalike/photo-2.webp",
+      "title": "Фото из каталога, не подтверждение конкретного объявления"
+    },
+    {
+      "src": "/client-art/r2-1215-arendalike/photo-3.webp",
+      "title": "Фото из каталога, не подтверждение конкретного объявления"
+    }
+  ],
+  "heroPhoto": {
+    "src": "/client-art/r2-1215-arendalike/photo-1.webp",
+    "title": "Фото из каталога, не подтверждение конкретного объявления"
   },
-  "logo": "brand.svg"
+  "phone": "+7 (952) 030-88-00"
 }

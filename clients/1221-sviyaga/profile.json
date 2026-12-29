@@ -2,37 +2,54 @@
   "key": "1221 — Загородный клуб Свияга Казань,Мизиново,Свияжск",
   "brand": "Загородный клуб Свияга",
   "branch": "с. Мизиново, Новая ул., 36",
-  "lead": "В клубе можно арендовать одну из трёх финских саун. В запросе укажите размер компании: от него зависит выбор помещения.",
-  "ask": "Какая из трёх финских саун свободна на нашу дату и сколько часов нужно заказать?",
-  "direction": "Финские сауны у Свияги",
+  "lead": "В загородном клубе «Свияга» можно запланировать посещение финской сауны вместе с отдыхом на территории клуба. Уточните подходящую сауну и время.",
+  "ask": "Какая финская сауна доступна на выбранное время?",
+  "direction": "Сауны загородного клуба",
   "offers": [
-    "Сауна № 1",
-    "Сауна № 2",
-    "Сауна № 3"
+    "Финская сауна"
   ],
   "unit": "hour",
-  "slug": "v14d95f68bd5a4f",
+  "slug": "r2-1221-sviyaga",
   "hours": null,
   "map": "https://yandex.com/maps/org/zagorodny_klub_sviyaga/37104542079/",
-  "features": [],
+  "features": [
+    "Финские сауны",
+    "Загородный клуб"
+  ],
   "terms": [
     "Сауны № 1 и № 2: до 4 гостей каждая; от 2 800 ₽ за час.",
     "Сауна № 3: до 8 гостей; от 4 000 ₽ за час. Минимальный срок во всех трёх саунах — 2 часа."
   ],
-  "logo": "brand.svg",
+  "official": "https://www.sviyagaclub.ru/premium",
   "palette": {
-    "coal": "#124058",
-    "action": "#124764",
-    "action-over": "#0e3143",
-    "selected": "#163f54",
-    "focus": "#124764",
-    "paper": "#f7f8f5",
-    "panel": "#eeefe9",
-    "surface": "#fbfcfa",
-    "border": "#dfcfa6",
-    "strong-border": "#56717d",
-    "inverted": "#fcfaf6",
-    "light-action": "#f9faf7"
+    "coal": "#1d3642",
+    "action": "#245168",
+    "action-over": "#1d3d4d",
+    "selected": "#234d63",
+    "focus": "#24546d",
+    "paper": "#eeefeb",
+    "panel": "#dfe1dd",
+    "surface": "#f8f7f4",
+    "border": "#cdd6d7",
+    "strong-border": "#40606f",
+    "inverted": "#fefefe",
+    "light-action": "#e2e4dd"
   },
-  "official": "https://www.sviyagaclub.ru/premium"
+  "logo": "verified-source-mark",
+  "gallery": [
+    {
+      "src": "/client-art/r2-1221-sviyaga/photo-1.webp",
+      "title": "Фото из материалов компании"
+    },
+    {
+      "src": "/client-art/r2-1221-sviyaga/photo-2.webp",
+      "title": "Фото из материалов компании"
+    },
+    {
+      "src": "/client-art/r2-1221-sviyaga/photo-3.webp",
+      "title": "Фото из материалов компании"
+    }
+  ],
+  "heroIllustration": "/variant-art/v1/sauna-interior.webp",
+  "phone": "+7 (987) 226-26-24"
 }

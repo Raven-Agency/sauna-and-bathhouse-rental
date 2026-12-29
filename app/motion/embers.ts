@@ -23,7 +23,7 @@ export function embers(){
     {skewX:i=>[1.23,.69,.97][i]||.84,stagger:.13,duration:1.75,ease:'sine.inOut'},.23)
     .to(crowns,{skewX:0,stagger:.12,duration:2.21,ease:'sine.inOut'},2.13)
   }
-  score.addLabel('light-through-glass',.35)
+  if(forest.querySelector('.fire-track'))score.addLabel('light-through-glass',.35)
    .fromTo('.fire-track',{x:135,opacity:.4},{x:480,opacity:.92,duration:2.5,ease:'sine.inOut'},'light-through-glass')
    .to('.fire-track',{x:390,opacity:.53,duration:1.65,ease:'sine.inOut'},2.85)
    .fromTo('.hero-house .pool',{scaleX:.98,opacity:.65},{scaleX:1.07,opacity:.91,duration:2.5,ease:'sine.inOut'},.35)

@@ -1,29 +1,202 @@
 {
-  "template": "КОВШ",
+  "template": {
+    "referenceName": "КОВШ",
+    "referenceRoute": "/",
+    "referenceRevision": "ca94bb9",
+    "invariants": [
+      "all reference catalog data",
+      "original public/art bytes",
+      "original default palette",
+      "scene depth",
+      "finite motion and naturally flowing mobile layout",
+      "non-sending demo inquiry"
+    ],
+    "design": "Evening layered landscape with branded poster, anchored subject, catalogue and comparison stage",
+    "migration": "Previous template string preserved as referenceName; motionRepair and performance untouched."
+  },
   "motionRepair": {
     "commission": "Motion Perfection & Repair v1.2",
     "baseline": "4a7311218ceec051c0ea11c220f07593641f8de1",
-    "routes": ["/"],
-    "engines": {"primary":"gsap@3.15.1","plugins":["ScrollTrigger"],"native":["CSS sticky","dialog","details","IntersectionObserver","ResizeObserver"]},
-    "readiness": {"sources":["app/motion/Airlock.tsx","app/motion/ready.ts"],"gates":["actual currentSrc and decode for hero","local fonts","first visible views","layout/runtime"],"failure":"retry or continue with static content","belowFold":"decode near viewport; original low-resolution composition until ready"},
-    "scenes": [
-      {"targets":["#hero .forest",".hero-house"],"source":"app/motion/embers.ts","driver":"scoped GSAP score; visible wall time only","carriers":["two different fog banks","rooted foreground crowns","registered window masks and terrace reflection"],"anchors":["house","right grove stacking","poster","headline","CTA"],"limitSeconds":4.65,"lifecycle":"intersection and visibility pause; modal suspension; reduced-motion/media revert"},
-      {"targets":["#hero .forest","#hero .poster"],"source":"app/motion/forest.ts","driver":"separate bounded pointer camera and finite entrance","recompute":"pointer geometry invalidated by exit, focus, scroll and resize"},
-      {"targets":["#comparison",".compare-stage","#baths","#group-example","#rates"],"source":"app/motion/pin.ts","driver":"single labelled GSAP scrub timeline / ScrollTrigger; native sticky stage; no JS spacer","geometry":"measured catalog/rates/example, header clearance, row count; identity from data-room","holds":["catalog","example","rates"],"release":"kill trigger and score; restore styles, inert and accessibility state"},
-      {"targets":[".preparation","#visit-steps",".features"],"source":"app/motion/passage.ts","driver":"measured sticky overlap, landscape ScrollTrigger sample","fit":"only if readable steps and incoming pair fit; otherwise continuous flow"},
-      {"targets":[".courtyard",".facade",".feature-room",".reprise",".ruled",".step"],"sources":["app/motion/passage.ts","app/motion/land.ts","app/motion/optics.css"],"driver":"single landscape ScrollTrigger with cached geometry; registered independent nested tracks","anchors":["body text","labels","prices","inputs"]},
-      {"targets":[".gallery-room",".sheet","#faq details"],"sources":["app/motion/Frame.tsx","app/store.ts","app/motion/motion.css"],"driver":"decoded directional GSAP image reveal; GSAP sheet dismissal after history resolution; native accessible intrinsic disclosure transitions where supported","fallback":"immediate native state under reduced motion/unsupported CSS"},
-      {"targets":["#site-header","a[href^='#']"],"sources":["app/motion/header.ts","app/motion/navigation.ts"],"driver":"native scrolling, cancellable navigation to readable holds; shared actual header clearance"},
-      {"targets":["#bath-grid","#evenings","#rate-list","#faq-rows","#room-gallery"],"sources":["app/Actions.tsx","app/Gallery.tsx","app/catalog.ts"],"counts":"collection, slots and mounted children; extra entries disable fit-dependent pin; limit and gallery bounds are data driven"}
+    "routes": [
+      "/"
     ],
-    "modes": {"desktop":"fine pointer, hover and >1120px; measured height and content fit for pin/cascade","touch":"natural flow; local masks, no simulated pointer","hybrid":"last actual pointer interaction, not touch-point count alone","reduced":"natural reading flow with no idle, sticky story, cascade or camera"},
-    "verification": {"sourceChecks":["npm run build","npm run typecheck","npm run lint","npm test"],"route":"/","evidence":"private MOTION_QA_REPORT.md with per-device observations, recorded runs, limits and recovery state; not served by site"}
+    "engines": {
+      "primary": "gsap@3.15.1",
+      "plugins": [
+        "ScrollTrigger"
+      ],
+      "native": [
+        "CSS sticky",
+        "dialog",
+        "details",
+        "IntersectionObserver",
+        "ResizeObserver"
+      ]
+    },
+    "readiness": {
+      "sources": [
+        "app/motion/Airlock.tsx",
+        "app/motion/ready.ts"
+      ],
+      "gates": [
+        "actual currentSrc and decode for hero",
+        "local fonts",
+        "first visible views",
+        "layout/runtime"
+      ],
+      "failure": "retry or continue with static content",
+      "belowFold": "decode near viewport; original low-resolution composition until ready"
+    },
+    "scenes": [
+      {
+        "targets": [
+          "#hero .forest",
+          ".hero-house"
+        ],
+        "source": "app/motion/embers.ts",
+        "driver": "scoped GSAP score; visible wall time only",
+        "carriers": [
+          "two different fog banks",
+          "rooted foreground crowns",
+          "registered window masks and terrace reflection"
+        ],
+        "anchors": [
+          "house",
+          "right grove stacking",
+          "poster",
+          "headline",
+          "CTA"
+        ],
+        "limitSeconds": 4.65,
+        "lifecycle": "intersection and visibility pause; modal suspension; reduced-motion/media revert"
+      },
+      {
+        "targets": [
+          "#hero .forest",
+          "#hero .poster"
+        ],
+        "source": "app/motion/forest.ts",
+        "driver": "separate bounded pointer camera and finite entrance",
+        "recompute": "pointer geometry invalidated by exit, focus, scroll and resize"
+      },
+      {
+        "targets": [
+          "#comparison",
+          ".compare-stage",
+          "#baths",
+          "#group-example",
+          "#rates"
+        ],
+        "source": "app/motion/pin.ts",
+        "driver": "single labelled GSAP scrub timeline / ScrollTrigger; native sticky stage; no JS spacer",
+        "geometry": "measured catalog/rates/example, header clearance, row count; identity from data-room",
+        "holds": [
+          "catalog",
+          "example",
+          "rates"
+        ],
+        "release": "kill trigger and score; restore styles, inert and accessibility state"
+      },
+      {
+        "targets": [
+          ".preparation",
+          "#visit-steps",
+          ".features"
+        ],
+        "source": "app/motion/passage.ts",
+        "driver": "measured sticky overlap, landscape ScrollTrigger sample",
+        "fit": "only if readable steps and incoming pair fit; otherwise continuous flow"
+      },
+      {
+        "targets": [
+          ".courtyard",
+          ".facade",
+          ".feature-room",
+          ".reprise",
+          ".ruled",
+          ".step"
+        ],
+        "sources": [
+          "app/motion/passage.ts",
+          "app/motion/land.ts",
+          "app/motion/optics.css"
+        ],
+        "driver": "single landscape ScrollTrigger with cached geometry; registered independent nested tracks",
+        "anchors": [
+          "body text",
+          "labels",
+          "prices",
+          "inputs"
+        ]
+      },
+      {
+        "targets": [
+          ".gallery-room",
+          ".sheet",
+          "#faq details"
+        ],
+        "sources": [
+          "app/motion/Frame.tsx",
+          "app/store.ts",
+          "app/motion/motion.css"
+        ],
+        "driver": "decoded directional GSAP image reveal; GSAP sheet dismissal after history resolution; native accessible intrinsic disclosure transitions where supported",
+        "fallback": "immediate native state under reduced motion/unsupported CSS"
+      },
+      {
+        "targets": [
+          "#site-header",
+          "a[href^='#']"
+        ],
+        "sources": [
+          "app/motion/header.ts",
+          "app/motion/navigation.ts"
+        ],
+        "driver": "native scrolling, cancellable navigation to readable holds; shared actual header clearance"
+      },
+      {
+        "targets": [
+          "#bath-grid",
+          "#evenings",
+          "#rate-list",
+          "#faq-rows",
+          "#room-gallery"
+        ],
+        "sources": [
+          "app/Actions.tsx",
+          "app/Gallery.tsx",
+          "app/catalog.ts"
+        ],
+        "counts": "collection, slots and mounted children; extra entries disable fit-dependent pin; limit and gallery bounds are data driven"
+      }
+    ],
+    "modes": {
+      "desktop": "fine pointer, hover and >1120px; measured height and content fit for pin/cascade",
+      "touch": "natural flow; local masks, no simulated pointer",
+      "hybrid": "last actual pointer interaction, not touch-point count alone",
+      "reduced": "natural reading flow with no idle, sticky story, cascade or camera"
+    },
+    "verification": {
+      "sourceChecks": [
+        "npm run build",
+        "npm run typecheck",
+        "npm run lint",
+        "npm test"
+      ],
+      "route": "/",
+      "evidence": "private MOTION_QA_REPORT.md with per-device observations, recorded runs, limits and recovery state; not served by site"
+    }
   },
   "performance": {
     "commission": "NEXT.JS PERFORMANCE OPTIMIZATION & ZERO-VISUAL-REGRESSION v1.0",
     "baseline": "406e2fc49efaf0db9b423436ab7b0eb6ff7776af",
     "artDelivery": {
-      "sources": ["next.config.mjs", "app/art-delivery.ts", "app/Art.tsx", "app/loader.ts"],
+      "sources": [
+        "next.config.mjs",
+        "app/art-delivery.ts",
+        "app/Art.tsx",
+        "app/loader.ts"
+      ],
       "identity": "No asset conversion in this stage. Existing app/art-sizes.ts, responsive choices, dimensions, alpha, color and physical filenames are unchanged.",
       "cacheVersion": "SHA-256 edition of sorted names and exact bytes from public/art, computed by the current Next build/start. Same srcset picks the same physical asset, adding only the edition query.",
       "cacheBehavior": "Only known current-edition artwork has a long immutable browser cache. Bare/older URLs still resolve and revalidate; errors, documents and request data do not inherit this header.",
@@ -31,5 +204,926 @@
     },
     "readiness": "The same decode, font, layout and fallback gates; the entrance remains for ordinary initial navigation even if its unchanged artwork is in cache, not for explicit reload, direct hashes or history restoration.",
     "evidence": "Private NEXTJS_PERFORMANCE_QA_REPORT.md with matched cold/return runs, art-byte identity, responsive/browser matrices and acknowledged limits."
+  },
+  "schemaVersion": "2.0",
+  "content": {
+    "fieldIds": [
+      "brand",
+      "branch",
+      "direction",
+      "lead",
+      "offers",
+      "phone",
+      "hours",
+      "map",
+      "official",
+      "features",
+      "terms",
+      "details",
+      "gallery",
+      "heroPhoto",
+      "heroIllustration",
+      "palette"
+    ],
+    "consumers": [
+      "app/profile.ts",
+      "app/Site.tsx",
+      "app/Actions.tsx",
+      "app/Request.tsx",
+      "app/Gallery.tsx"
+    ],
+    "recordMap": "private/rebuild-ledger.json",
+    "rules": {
+      "verified": "Source-associated business claims and labelled photos",
+      "illustrative": "Conditional budgets, fixture names/capacities/neutral art and fabricated example reviews are labelled",
+      "unknown": "Unknown operational facts do not receive invented defaults or destinations"
+    }
+  },
+  "colorRoles": {
+    "default": "app/base.css",
+    "profile": "clients/*/profile.json palette",
+    "roles": [
+      "coal",
+      "action",
+      "action-over",
+      "selected",
+      "focus",
+      "paper",
+      "panel",
+      "surface",
+      "border",
+      "strong-border",
+      "inverted",
+      "light-action"
+    ],
+    "scope": "html:has(main[data-customer-root]) + brand-specific scene tint"
+  },
+  "assets": {
+    "reference": "public/art",
+    "client": "public/client-art/r2-*",
+    "privateSourceIndex": "private/rebuild-ledger.json",
+    "layers": [
+      "forest",
+      "poster",
+      "hero-house",
+      "mist",
+      "foreground",
+      "hero-copy",
+      "gallery"
+    ],
+    "variants": [
+      {
+        "id": "mobile-barrel-v1",
+        "runtime": "public/variant-art/v1/mobile-barrel.webp",
+        "master": "private/variant-masters/mobile-barrel.png",
+        "provenance": "ImageGen illustrative transparent cutout"
+      },
+      {
+        "id": "master-kit-v1",
+        "runtime": "public/variant-art/v1/master-kit.webp",
+        "master": "private/variant-masters/master-kit.png",
+        "provenance": "ImageGen illustrative transparent cutout"
+      },
+      {
+        "id": "indoor-sauna-v1",
+        "runtime": "public/variant-art/v1/indoor-sauna.webp",
+        "master": "private/variant-masters/indoor-sauna.png",
+        "provenance": "ImageGen illustrative transparent cutout"
+      },
+      {
+        "id": "sauna-interior-v1",
+        "runtime": "public/variant-art/v1/sauna-interior.webp",
+        "master": "private/variant-masters/sauna-interior.png",
+        "provenance": "ImageGen illustrative transparent cutout"
+      }
+    ],
+    "bindings": [
+      {
+        "id": "1094",
+        "slug": "r2-1094-beryozka",
+        "variant": "indoor-sauna.webp",
+        "hero": "/variant-art/v1/indoor-sauna.webp",
+        "gallery": [
+          "/client-art/r2-1094-beryozka/photo-1.webp",
+          "/client-art/r2-1094-beryozka/photo-2.webp",
+          "/client-art/r2-1094-beryozka/photo-3.webp"
+        ],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "1095",
+        "slug": "r2-1095-zhara",
+        "variant": "indoor-sauna.webp",
+        "hero": "/variant-art/v1/indoor-sauna.webp",
+        "gallery": [
+          "/client-art/r2-1095-zhara/photo-1.webp",
+          "/client-art/r2-1095-zhara/photo-2.webp",
+          "/client-art/r2-1095-zhara/photo-3.webp"
+        ],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "1096",
+        "slug": "r2-1096-manzana",
+        "variant": "sauna-interior.webp",
+        "hero": "/variant-art/v1/sauna-interior.webp",
+        "gallery": [
+          "/client-art/r2-1096-manzana/photo-1.webp",
+          "/client-art/r2-1096-manzana/photo-2.webp",
+          "/client-art/r2-1096-manzana/photo-3.webp"
+        ],
+        "logo": "typographic-name"
+      },
+      {
+        "id": "1097",
+        "slug": "r2-1097-skandinaviya",
+        "variant": "indoor-sauna.webp",
+        "hero": "/variant-art/v1/indoor-sauna.webp",
+        "gallery": [
+          "/client-art/r2-1097-skandinaviya/photo-1.webp",
+          "/client-art/r2-1097-skandinaviya/photo-2.webp",
+          "/client-art/r2-1097-skandinaviya/photo-3.webp"
+        ],
+        "logo": "typographic-name"
+      },
+      {
+        "id": "1098",
+        "slug": "r2-1098-chkalovskie-bani",
+        "variant": "indoor-sauna.webp",
+        "hero": "/variant-art/v1/indoor-sauna.webp",
+        "gallery": [
+          "/client-art/r2-1098-chkalovskie-bani/photo-1.webp",
+          "/client-art/r2-1098-chkalovskie-bani/photo-2.webp",
+          "/client-art/r2-1098-chkalovskie-bani/photo-3.webp"
+        ],
+        "logo": "typographic-name"
+      },
+      {
+        "id": "1099",
+        "slug": "r2-1099-bani-derevenka",
+        "variant": "sauna-interior.webp",
+        "hero": "/variant-art/v1/sauna-interior.webp",
+        "gallery": [
+          "/client-art/r2-1099-bani-derevenka/photo-1.webp",
+          "/client-art/r2-1099-bani-derevenka/photo-2.webp",
+          "/client-art/r2-1099-bani-derevenka/photo-3.webp"
+        ],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "1100",
+        "slug": "r2-1100-akvazona",
+        "variant": "indoor-sauna.webp",
+        "hero": "/variant-art/v1/indoor-sauna.webp",
+        "gallery": [
+          "/client-art/r2-1100-akvazona/photo-1.webp",
+          "/client-art/r2-1100-akvazona/photo-2.webp",
+          "/client-art/r2-1100-akvazona/photo-3.webp"
+        ],
+        "logo": "typographic-name"
+      },
+      {
+        "id": "1101",
+        "slug": "r2-1101-muncha-tashy",
+        "variant": "source-photograph-v2",
+        "hero": "/client-art/r2-1101-muncha-tashy/photo-1.webp",
+        "gallery": [
+          "/client-art/r2-1101-muncha-tashy/photo-1.webp",
+          "/client-art/r2-1101-muncha-tashy/photo-2.webp",
+          "/client-art/r2-1101-muncha-tashy/photo-3.webp"
+        ],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "1102",
+        "slug": "r2-1102-roshcha",
+        "variant": "source-photograph-v2",
+        "hero": "/client-art/r2-1102-roshcha/photo-1.webp",
+        "gallery": [
+          "/client-art/r2-1102-roshcha/photo-1.webp",
+          "/client-art/r2-1102-roshcha/photo-2.webp",
+          "/client-art/r2-1102-roshcha/photo-3.webp"
+        ],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "1103",
+        "slug": "r2-1103-derevyashki",
+        "variant": "source-photograph-v2",
+        "hero": "/client-art/r2-1103-derevyashki/photo-1.webp",
+        "gallery": [
+          "/client-art/r2-1103-derevyashki/photo-1.webp",
+          "/client-art/r2-1103-derevyashki/photo-2.webp",
+          "/client-art/r2-1103-derevyashki/photo-3.webp"
+        ],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "1104",
+        "slug": "r2-1104-sauna-lux",
+        "variant": "indoor-sauna.webp",
+        "hero": "/variant-art/v1/indoor-sauna.webp",
+        "gallery": [
+          "/client-art/r2-1104-sauna-lux/photo-1.webp",
+          "/client-art/r2-1104-sauna-lux/photo-2.webp",
+          "/client-art/r2-1104-sauna-lux/photo-3.webp"
+        ],
+        "logo": "typographic-name"
+      },
+      {
+        "id": "1105",
+        "slug": "r2-1105-saunaclub",
+        "variant": "sauna-interior.webp",
+        "hero": "/variant-art/v1/sauna-interior.webp",
+        "gallery": [],
+        "logo": "typographic-name"
+      },
+      {
+        "id": "1106",
+        "slug": "r2-1106-berloga",
+        "variant": "indoor-sauna.webp",
+        "hero": "/variant-art/v1/indoor-sauna.webp",
+        "gallery": [
+          "/client-art/r2-1106-berloga/photo-1.webp",
+          "/client-art/r2-1106-berloga/photo-2.webp",
+          "/client-art/r2-1106-berloga/photo-3.webp"
+        ],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "1107",
+        "slug": "r2-1107-borisoglebskie-bani",
+        "variant": "source-photograph-v2",
+        "hero": "/client-art/r2-1107-borisoglebskie-bani/photo-1.webp",
+        "gallery": [
+          "/client-art/r2-1107-borisoglebskie-bani/photo-1.webp",
+          "/client-art/r2-1107-borisoglebskie-bani/photo-2.webp",
+          "/client-art/r2-1107-borisoglebskie-bani/photo-3.webp"
+        ],
+        "logo": "typographic-name"
+      },
+      {
+        "id": "1108",
+        "slug": "r2-1108-troyka",
+        "variant": "source-photograph-v2",
+        "hero": "/client-art/r2-1108-troyka/photo-1.webp",
+        "gallery": [
+          "/client-art/r2-1108-troyka/photo-1.webp",
+          "/client-art/r2-1108-troyka/photo-2.webp",
+          "/client-art/r2-1108-troyka/photo-3.webp"
+        ],
+        "logo": "typographic-name"
+      },
+      {
+        "id": "1109",
+        "slug": "r2-1109-parberi",
+        "variant": "master-kit.webp",
+        "hero": "/variant-art/v1/master-kit.webp",
+        "gallery": [
+          "/client-art/r2-1109-parberi/photo-1.webp",
+          "/client-art/r2-1109-parberi/photo-2.webp",
+          "/client-art/r2-1109-parberi/photo-3.webp"
+        ],
+        "logo": "typographic-name"
+      },
+      {
+        "id": "1110",
+        "slug": "r2-1110-raduzhnye-banki",
+        "variant": "source-photograph-v2",
+        "hero": "/client-art/r2-1110-raduzhnye-banki/photo-1.webp",
+        "gallery": [
+          "/client-art/r2-1110-raduzhnye-banki/photo-1.webp",
+          "/client-art/r2-1110-raduzhnye-banki/photo-2.webp",
+          "/client-art/r2-1110-raduzhnye-banki/photo-3.webp"
+        ],
+        "logo": "typographic-name"
+      },
+      {
+        "id": "1111",
+        "slug": "r2-1111-stolby",
+        "variant": "source-photograph-v2",
+        "hero": "/client-art/r2-1111-stolby/photo-2.webp",
+        "gallery": [
+          "/client-art/r2-1111-stolby/photo-1.webp",
+          "/client-art/r2-1111-stolby/photo-2.webp",
+          "/client-art/r2-1111-stolby/photo-3.webp"
+        ],
+        "logo": "typographic-name"
+      },
+      {
+        "id": "1112",
+        "slug": "r2-1112-drova",
+        "variant": "source-photograph-v2",
+        "hero": "/client-art/r2-1112-drova/photo-1.webp",
+        "gallery": [
+          "/client-art/r2-1112-drova/photo-1.webp",
+          "/client-art/r2-1112-drova/photo-2.webp",
+          "/client-art/r2-1112-drova/photo-3.webp"
+        ],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "1113",
+        "slug": "r2-1113-regina",
+        "variant": "indoor-sauna.webp",
+        "hero": "/variant-art/v1/indoor-sauna.webp",
+        "gallery": [],
+        "logo": "typographic-name"
+      },
+      {
+        "id": "1114",
+        "slug": "r2-1114-lechebnaya",
+        "variant": "sauna-interior.webp",
+        "hero": "/variant-art/v1/sauna-interior.webp",
+        "gallery": [
+          "/client-art/r2-1114-lechebnaya/photo-1.webp",
+          "/client-art/r2-1114-lechebnaya/photo-2.webp",
+          "/client-art/r2-1114-lechebnaya/photo-3.webp"
+        ],
+        "logo": "typographic-name"
+      },
+      {
+        "id": "1115",
+        "slug": "r2-1115-oazis",
+        "variant": "indoor-sauna.webp",
+        "hero": "/variant-art/v1/indoor-sauna.webp",
+        "gallery": [
+          "/client-art/r2-1115-oazis/photo-1.webp",
+          "/client-art/r2-1115-oazis/photo-2.webp"
+        ],
+        "logo": "typographic-name"
+      },
+      {
+        "id": "1116",
+        "slug": "r2-1116-turgaevskie-bani",
+        "variant": "sauna-interior.webp",
+        "hero": "/variant-art/v1/sauna-interior.webp",
+        "gallery": [
+          "/client-art/r2-1116-turgaevskie-bani/photo-1.webp",
+          "/client-art/r2-1116-turgaevskie-bani/photo-2.webp",
+          "/client-art/r2-1116-turgaevskie-bani/photo-3.webp"
+        ],
+        "logo": "typographic-name"
+      },
+      {
+        "id": "1117",
+        "slug": "r2-1117-ays-par",
+        "variant": "source-photograph-v2",
+        "hero": "/client-art/r2-1117-ays-par/photo-1.webp",
+        "gallery": [
+          "/client-art/r2-1117-ays-par/photo-1.webp",
+          "/client-art/r2-1117-ays-par/photo-2.webp",
+          "/client-art/r2-1117-ays-par/photo-3.webp"
+        ],
+        "logo": "typographic-name"
+      },
+      {
+        "id": "1118",
+        "slug": "r2-1118-kombinat-zdorove",
+        "variant": "indoor-sauna.webp",
+        "hero": "/variant-art/v1/indoor-sauna.webp",
+        "gallery": [
+          "/client-art/r2-1118-kombinat-zdorove/photo-1.webp",
+          "/client-art/r2-1118-kombinat-zdorove/photo-2.webp",
+          "/client-art/r2-1118-kombinat-zdorove/photo-3.webp"
+        ],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "1212",
+        "slug": "r2-1212-nefrit",
+        "variant": "sauna-interior.webp",
+        "hero": "/variant-art/v1/sauna-interior.webp",
+        "gallery": [
+          "/client-art/r2-1212-nefrit/photo-1.webp",
+          "/client-art/r2-1212-nefrit/photo-2.webp",
+          "/client-art/r2-1212-nefrit/photo-3.webp"
+        ],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "1213",
+        "slug": "r2-1213-domkazan",
+        "variant": "source-photograph-v2",
+        "hero": "/client-art/r2-1213-domkazan/photo-1.webp",
+        "gallery": [
+          "/client-art/r2-1213-domkazan/photo-1.webp",
+          "/client-art/r2-1213-domkazan/photo-2.webp",
+          "/client-art/r2-1213-domkazan/photo-3.webp"
+        ],
+        "logo": "typographic-name"
+      },
+      {
+        "id": "1214",
+        "slug": "r2-1214-dom-v-ilinskom",
+        "variant": "reference-neutral-art",
+        "hero": "reference",
+        "gallery": [],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "1215",
+        "slug": "r2-1215-arendalike",
+        "variant": "source-photograph-v2",
+        "hero": "/client-art/r2-1215-arendalike/photo-1.webp",
+        "gallery": [
+          "/client-art/r2-1215-arendalike/photo-1.webp",
+          "/client-art/r2-1215-arendalike/photo-2.webp",
+          "/client-art/r2-1215-arendalike/photo-3.webp"
+        ],
+        "logo": "typographic-name"
+      },
+      {
+        "id": "1216",
+        "slug": "r2-1216-ot-zakata-do-rassveta",
+        "variant": "indoor-sauna.webp",
+        "hero": "/variant-art/v1/indoor-sauna.webp",
+        "gallery": [
+          "/client-art/r2-1216-ot-zakata-do-rassveta/photo-1.webp",
+          "/client-art/r2-1216-ot-zakata-do-rassveta/photo-2.webp",
+          "/client-art/r2-1216-ot-zakata-do-rassveta/photo-3.webp"
+        ],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "1217",
+        "slug": "r2-1217-rivyera",
+        "variant": "indoor-sauna.webp",
+        "hero": "/variant-art/v1/indoor-sauna.webp",
+        "gallery": [
+          "/client-art/r2-1217-rivyera/photo-1.webp",
+          "/client-art/r2-1217-rivyera/photo-2.webp",
+          "/client-art/r2-1217-rivyera/photo-3.webp"
+        ],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "1218",
+        "slug": "r2-1218-banya-na-kolesakh",
+        "variant": "mobile-barrel.webp",
+        "hero": "/variant-art/v1/mobile-barrel.webp",
+        "gallery": [
+          "/client-art/r2-1218-banya-na-kolesakh/photo-1.webp",
+          "/client-art/r2-1218-banya-na-kolesakh/photo-2.webp",
+          "/client-art/r2-1218-banya-na-kolesakh/photo-3.webp"
+        ],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "1220",
+        "slug": "r2-1220-dachanin",
+        "variant": "source-photograph-v2",
+        "hero": "/client-art/r2-1220-dachanin/photo-4.webp",
+        "gallery": [
+          "/client-art/r2-1220-dachanin/photo-1.webp",
+          "/client-art/r2-1220-dachanin/photo-2.webp",
+          "/client-art/r2-1220-dachanin/photo-3.webp"
+        ],
+        "logo": "typographic-name"
+      },
+      {
+        "id": "1221",
+        "slug": "r2-1221-sviyaga",
+        "variant": "sauna-interior.webp",
+        "hero": "/variant-art/v1/sauna-interior.webp",
+        "gallery": [
+          "/client-art/r2-1221-sviyaga/photo-1.webp",
+          "/client-art/r2-1221-sviyaga/photo-2.webp",
+          "/client-art/r2-1221-sviyaga/photo-3.webp"
+        ],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "1222",
+        "slug": "r2-1222-kamskie-prostory-plyus",
+        "variant": "reference-neutral-art",
+        "hero": "reference",
+        "gallery": [],
+        "logo": "typographic-name"
+      },
+      {
+        "id": "1224",
+        "slug": "r2-1224-vishni",
+        "variant": "source-photograph-v2",
+        "hero": "/client-art/r2-1224-vishni/photo-2.webp",
+        "gallery": [
+          "/client-art/r2-1224-vishni/photo-1.webp",
+          "/client-art/r2-1224-vishni/photo-2.webp",
+          "/client-art/r2-1224-vishni/photo-3.webp"
+        ],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "1225",
+        "slug": "r2-1225-sosny",
+        "variant": "source-photograph-v2",
+        "hero": "/client-art/r2-1225-sosny/photo-1.webp",
+        "gallery": [
+          "/client-art/r2-1225-sosny/photo-1.webp",
+          "/client-art/r2-1225-sosny/photo-2.webp",
+          "/client-art/r2-1225-sosny/photo-3.webp"
+        ],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "1226",
+        "slug": "r2-1226-bani-u-sani",
+        "variant": "master-kit.webp",
+        "hero": "/variant-art/v1/master-kit.webp",
+        "gallery": [
+          "/client-art/r2-1226-bani-u-sani/photo-1.webp",
+          "/client-art/r2-1226-bani-u-sani/photo-2.webp"
+        ],
+        "logo": "typographic-name"
+      },
+      {
+        "id": "1229",
+        "slug": "r2-1229-tugan-avylym",
+        "variant": "source-photograph-v2",
+        "hero": "/client-art/r2-1229-tugan-avylym/photo-2.webp",
+        "gallery": [
+          "/client-art/r2-1229-tugan-avylym/photo-1.webp",
+          "/client-art/r2-1229-tugan-avylym/photo-2.webp",
+          "/client-art/r2-1229-tugan-avylym/photo-3.webp"
+        ],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "1230",
+        "slug": "r2-1230-urman",
+        "variant": "reference-neutral-art",
+        "hero": "reference",
+        "gallery": [
+          "/client-art/r2-1230-urman/photo-1.webp",
+          "/client-art/r2-1230-urman/photo-2.webp",
+          "/client-art/r2-1230-urman/photo-3.webp"
+        ],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "1231",
+        "slug": "r2-1231-maximus-progressive",
+        "variant": "sauna-interior.webp",
+        "hero": "/variant-art/v1/sauna-interior.webp",
+        "gallery": [
+          "/client-art/r2-1231-maximus-progressive/photo-1.webp",
+          "/client-art/r2-1231-maximus-progressive/photo-2.webp",
+          "/client-art/r2-1231-maximus-progressive/photo-3.webp"
+        ],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "1232",
+        "slug": "r2-1232-tatar-munchasy",
+        "variant": "source-photograph-v2",
+        "hero": "/client-art/r2-1232-tatar-munchasy/photo-3.webp",
+        "gallery": [
+          "/client-art/r2-1232-tatar-munchasy/photo-1.webp",
+          "/client-art/r2-1232-tatar-munchasy/photo-2.webp",
+          "/client-art/r2-1232-tatar-munchasy/photo-3.webp"
+        ],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "1233",
+        "slug": "r2-1233-nehama",
+        "variant": "source-photograph-v2",
+        "hero": "/client-art/r2-1233-nehama/photo-1.webp",
+        "gallery": [
+          "/client-art/r2-1233-nehama/photo-1.webp",
+          "/client-art/r2-1233-nehama/photo-2.webp",
+          "/client-art/r2-1233-nehama/photo-3.webp"
+        ],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "1234",
+        "slug": "r2-1234-sauna-na-zarechnoy",
+        "variant": "indoor-sauna.webp",
+        "hero": "/variant-art/v1/indoor-sauna.webp",
+        "gallery": [
+          "/client-art/r2-1234-sauna-na-zarechnoy/photo-1.webp"
+        ],
+        "logo": "typographic-name"
+      },
+      {
+        "id": "1235",
+        "slug": "r2-1235-wellness-time",
+        "variant": "sauna-interior.webp",
+        "hero": "/variant-art/v1/sauna-interior.webp",
+        "gallery": [],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "1236",
+        "slug": "r2-1236-hanskaya-usadba",
+        "variant": "source-photograph-v2",
+        "hero": "/client-art/r2-1236-hanskaya-usadba/photo-1.webp",
+        "gallery": [
+          "/client-art/r2-1236-hanskaya-usadba/photo-1.webp",
+          "/client-art/r2-1236-hanskaya-usadba/photo-2.webp",
+          "/client-art/r2-1236-hanskaya-usadba/photo-3.webp"
+        ],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "976",
+        "slug": "r2-976-azaliya",
+        "variant": "source-photograph-v2",
+        "hero": "/client-art/r2-976-azaliya/photo-1.webp",
+        "gallery": [
+          "/client-art/r2-976-azaliya/photo-1.webp",
+          "/client-art/r2-976-azaliya/photo-2.webp",
+          "/client-art/r2-976-azaliya/photo-3.webp"
+        ],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "977",
+        "slug": "r2-977-akvazona",
+        "variant": "indoor-sauna.webp",
+        "hero": "/variant-art/v1/indoor-sauna.webp",
+        "gallery": [
+          "/client-art/r2-977-akvazona/photo-1.webp",
+          "/client-art/r2-977-akvazona/photo-2.webp",
+          "/client-art/r2-977-akvazona/photo-3.webp"
+        ],
+        "logo": "typographic-name"
+      },
+      {
+        "id": "978",
+        "slug": "r2-978-flamingo",
+        "variant": "indoor-sauna.webp",
+        "hero": "/variant-art/v1/indoor-sauna.webp",
+        "gallery": [
+          "/client-art/r2-978-flamingo/photo-1.webp",
+          "/client-art/r2-978-flamingo/photo-2.webp",
+          "/client-art/r2-978-flamingo/photo-3.webp"
+        ],
+        "logo": "typographic-name"
+      },
+      {
+        "id": "979",
+        "slug": "r2-979-uyut",
+        "variant": "source-photograph-v2",
+        "hero": "/client-art/r2-979-uyut/photo-1.webp",
+        "gallery": [
+          "/client-art/r2-979-uyut/photo-1.webp",
+          "/client-art/r2-979-uyut/photo-2.webp",
+          "/client-art/r2-979-uyut/photo-3.webp"
+        ],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "980",
+        "slug": "r2-980-kleopatra",
+        "variant": "indoor-sauna.webp",
+        "hero": "/variant-art/v1/indoor-sauna.webp",
+        "gallery": [
+          "/client-art/r2-980-kleopatra/photo-1.webp",
+          "/client-art/r2-980-kleopatra/photo-2.webp",
+          "/client-art/r2-980-kleopatra/photo-3.webp"
+        ],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "981",
+        "slug": "r2-981-magnat",
+        "variant": "indoor-sauna.webp",
+        "hero": "/variant-art/v1/indoor-sauna.webp",
+        "gallery": [
+          "/client-art/r2-981-magnat/photo-1.webp",
+          "/client-art/r2-981-magnat/photo-2.webp",
+          "/client-art/r2-981-magnat/photo-3.webp"
+        ],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "983",
+        "slug": "r2-983-kleopatra",
+        "variant": "indoor-sauna.webp",
+        "hero": "/variant-art/v1/indoor-sauna.webp",
+        "gallery": [
+          "/client-art/r2-983-kleopatra/photo-1.webp",
+          "/client-art/r2-983-kleopatra/photo-2.webp",
+          "/client-art/r2-983-kleopatra/photo-3.webp"
+        ],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "984",
+        "slug": "r2-984-ogranka-spa",
+        "variant": "indoor-sauna.webp",
+        "hero": "/variant-art/v1/indoor-sauna.webp",
+        "gallery": [
+          "/client-art/r2-984-ogranka-spa/photo-1.webp",
+          "/client-art/r2-984-ogranka-spa/photo-2.webp",
+          "/client-art/r2-984-ogranka-spa/photo-3.webp"
+        ],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "987",
+        "slug": "r2-987-bani-u-dani",
+        "variant": "source-photograph-v2",
+        "hero": "/client-art/r2-987-bani-u-dani/photo-3.webp",
+        "gallery": [
+          "/client-art/r2-987-bani-u-dani/photo-1.webp",
+          "/client-art/r2-987-bani-u-dani/photo-2.webp",
+          "/client-art/r2-987-bani-u-dani/photo-3.webp"
+        ],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "988",
+        "slug": "r2-988-raspare",
+        "variant": "source-photograph-v2",
+        "hero": "/client-art/r2-988-raspare/photo-2.webp",
+        "gallery": [
+          "/client-art/r2-988-raspare/photo-1.webp",
+          "/client-art/r2-988-raspare/photo-2.webp",
+          "/client-art/r2-988-raspare/photo-3.webp"
+        ],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "989",
+        "slug": "r2-989-kazanskiy-bannyy-kompleks",
+        "variant": "indoor-sauna.webp",
+        "hero": "/variant-art/v1/indoor-sauna.webp",
+        "gallery": [
+          "/client-art/r2-989-kazanskiy-bannyy-kompleks/photo-1.webp",
+          "/client-art/r2-989-kazanskiy-bannyy-kompleks/photo-2.webp",
+          "/client-art/r2-989-kazanskiy-bannyy-kompleks/photo-3.webp"
+        ],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "991",
+        "slug": "r2-991-plyazh",
+        "variant": "indoor-sauna.webp",
+        "hero": "/variant-art/v1/indoor-sauna.webp",
+        "gallery": [
+          "/client-art/r2-991-plyazh/photo-1.webp",
+          "/client-art/r2-991-plyazh/photo-2.webp",
+          "/client-art/r2-991-plyazh/photo-3.webp"
+        ],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "993",
+        "slug": "r2-993-kunak-munchasy",
+        "variant": "indoor-sauna.webp",
+        "hero": "/variant-art/v1/indoor-sauna.webp",
+        "gallery": [
+          "/client-art/r2-993-kunak-munchasy/photo-1.webp",
+          "/client-art/r2-993-kunak-munchasy/photo-2.webp",
+          "/client-art/r2-993-kunak-munchasy/photo-3.webp"
+        ],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "995",
+        "slug": "r2-995-okhotnichiy-klub",
+        "variant": "reference-neutral-art",
+        "hero": "reference",
+        "gallery": [
+          "/client-art/r2-995-okhotnichiy-klub/photo-1.webp",
+          "/client-art/r2-995-okhotnichiy-klub/photo-2.webp",
+          "/client-art/r2-995-okhotnichiy-klub/photo-3.webp"
+        ],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "996",
+        "slug": "r2-996-amsterdam",
+        "variant": "indoor-sauna.webp",
+        "hero": "/variant-art/v1/indoor-sauna.webp",
+        "gallery": [
+          "/client-art/r2-996-amsterdam/photo-1.webp",
+          "/client-art/r2-996-amsterdam/photo-2.webp",
+          "/client-art/r2-996-amsterdam/photo-3.webp"
+        ],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "997",
+        "slug": "r2-997-akvazona",
+        "variant": "indoor-sauna.webp",
+        "hero": "/variant-art/v1/indoor-sauna.webp",
+        "gallery": [
+          "/client-art/r2-997-akvazona/photo-1.webp",
+          "/client-art/r2-997-akvazona/photo-2.webp",
+          "/client-art/r2-997-akvazona/photo-3.webp"
+        ],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "998",
+        "slug": "r2-998-akvarena",
+        "variant": "indoor-sauna.webp",
+        "hero": "/variant-art/v1/indoor-sauna.webp",
+        "gallery": [
+          "/client-art/r2-998-akvarena/photo-1.webp",
+          "/client-art/r2-998-akvarena/photo-2.webp",
+          "/client-art/r2-998-akvarena/photo-3.webp"
+        ],
+        "logo": "verified-source-mark"
+      },
+      {
+        "id": "999",
+        "slug": "r2-999-amsterdam",
+        "variant": "sauna-interior.webp",
+        "hero": "/variant-art/v1/sauna-interior.webp",
+        "gallery": [
+          "/client-art/r2-999-amsterdam/photo-1.webp",
+          "/client-art/r2-999-amsterdam/photo-2.webp",
+          "/client-art/r2-999-amsterdam/photo-3.webp"
+        ],
+        "logo": "verified-source-mark"
+      }
+    ]
+  },
+  "sections": {
+    "ids": [
+      "hero",
+      "about-complex",
+      "baths",
+      "group-example",
+      "rates",
+      "visit-steps",
+      "between-sessions",
+      "what-to-bring",
+      "guest-stories",
+      "faq",
+      "visit-request",
+      "contacts"
+    ],
+    "collections": {
+      "catalogue": "at least three, known offers retained then illustrative examples",
+      "photos": "up to three source images; original sample pictures fill missing slots",
+      "rates": "one example per offer, optional source terms",
+      "questions": "six with profile ask and illustrative general questions"
+    }
+  },
+  "functionality": {
+    "state": "app/ProfileScope.tsx and app/store.ts",
+    "calculator": "app/logic.ts",
+    "validInputs": [
+      "party size 1-999",
+      "date",
+      "time",
+      "duration",
+      "offer",
+      "rate",
+      "question",
+      "notes"
+    ],
+    "outputs": [
+      "illustrative budget",
+      "draft text"
+    ],
+    "policy": "No external sends or real reservations; verified public links only"
+  },
+  "motion": {
+    "status": "implemented",
+    "reference": "motionRepair.scenes",
+    "clientVariantTrack": "app/motion/EveningLight.tsx; source photos have no synthetic light mask; generated art has registered variant mask",
+    "geometry": "runtime measured layout, native fallback on mobile and overflow"
+  },
+  "verification": {
+    "sourceReport": "CLIENT_SOURCE_REPORT.md",
+    "scopeLedger": "private/rebuild-ledger.json",
+    "sourceRows": "private/source-rows.json",
+    "qa": "private/captures/summary.json",
+    "status": "64 canonical profiles accepted; 54 aliases and reference isolation passed; risk-based motion and outreach clipboard QA passed",
+    "stats": {
+      "inputRows": 71,
+      "canonical": 64,
+      "duplicates": 7,
+      "accepted": 64,
+      "verifiedMarks": 40,
+      "photoProfiles": 59,
+      "sourcePhotos": 173,
+      "sourceHero": 22,
+      "sharedIllustrationHero": 38,
+      "referenceIllustrationHero": 4,
+      "aliases": 54,
+      "outreachCards": 64
+    },
+    "scopeAudit": "private/scope-audit.json",
+    "routeQA": "private/captures/routes-and-reference.json",
+    "outreachQA": "private/outreach-qa.json",
+    "outreach": "CLIENT_OUTREACH.html",
+    "build": "npm run build / npm run typecheck / npm test (14) / npm run lint passed",
+    "limitations": [
+      "archive evidence not independently refreshed online",
+      "no supplied outreach domain or first message",
+      "clipboard operation outcomes recorded in outreach QA"
+    ],
+    "motionQA": "private/captures/motion-qa.json",
+    "visualReview": "private/captures/final-desktop-*.jpg and final-mobile-*.jpg",
+    "clipboardResult": "64 cards, two independent clipboard URL/message plain text payloads, PNG MIME and exact pixels, exact original download bytes; Chromium normalizes PNG encoding on clipboard read-back",
+    "variantPrompts": "private/variant-prompts.md"
   }
 }

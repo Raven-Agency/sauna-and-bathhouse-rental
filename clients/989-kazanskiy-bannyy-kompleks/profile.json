@@ -2,32 +2,55 @@
   "key": "989 — Казанский Банный комплекс",
   "brand": "Казанский Банный комплекс",
   "branch": "Казань, жилой массив Брикетный, 12-я Кадышевская, 1",
-  "lead": "В комплексе есть семейные номера. Их условия отличаются от посещения общих отделений: запросите вариант для своей компании.",
-  "ask": "Какой семейный номер свободен в выбранное время и что входит в аренду?",
-  "direction": "Семейные банные номера",
+  "lead": "Выберите семейный номер для своей компании или посещение общей бани. Уточните состав гостей и длительность, чтобы администратор предложил подходящий формат.",
+  "ask": "Есть ли семейный номер на выбранное время?",
+  "direction": "Баня на дровах для всей семьи",
   "offers": [
-    "Семейный банный номер"
+    "Семейный банный номер",
+    "Общая баня"
   ],
   "unit": "hour",
-  "slug": "vc0ae2b8ea79051",
+  "slug": "r2-989-kazanskiy-bannyy-kompleks",
   "hours": null,
   "map": "https://yandex.ru/maps/org/kazanskiy_banny_kompleks/5893180396/",
-  "features": [],
-  "terms": [],
-  "logo": "brand.svg",
+  "features": [
+    "Баня на дровах",
+    "Общие отделения",
+    "Бассейн"
+  ],
+  "terms": [
+    "В сохранённой карте указан диапазон стоимости часа: 400–900 ₽. Действующая ставка для конкретного варианта и времени уточняется при запросе."
+  ],
+  "official": "https://kazanskiybk.ru",
+  "phone": "+7 (843) 215-99-77",
   "palette": {
-    "coal": "#05453f",
-    "action": "#034e47",
-    "action-over": "#053631",
-    "selected": "#0b443e",
-    "focus": "#034e47",
-    "paper": "#eef2e8",
-    "panel": "#e0e7d7",
-    "surface": "#f7f9f4",
-    "border": "#d2d5cb",
-    "strong-border": "#4d756c",
-    "inverted": "#fcfaf6",
-    "light-action": "#f2f5ed"
+    "coal": "#15322c",
+    "action": "#164a40",
+    "action-over": "#133830",
+    "selected": "#16473d",
+    "focus": "#154d42",
+    "paper": "#edeee8",
+    "panel": "#dde0d8",
+    "surface": "#f7f7f3",
+    "border": "#cad4cc",
+    "strong-border": "#365b51",
+    "inverted": "#fefefe",
+    "light-action": "#e0e3d8"
   },
-  "official": "https://kazanskiybk.ru"
+  "logo": "verified-source-mark",
+  "gallery": [
+    {
+      "src": "/client-art/r2-989-kazanskiy-bannyy-kompleks/photo-1.webp",
+      "title": "Фото из материалов компании"
+    },
+    {
+      "src": "/client-art/r2-989-kazanskiy-bannyy-kompleks/photo-2.webp",
+      "title": "Фото из материалов компании"
+    },
+    {
+      "src": "/client-art/r2-989-kazanskiy-bannyy-kompleks/photo-3.webp",
+      "title": "Фото из материалов компании"
+    }
+  ],
+  "heroIllustration": "/variant-art/v1/indoor-sauna.webp"
 }

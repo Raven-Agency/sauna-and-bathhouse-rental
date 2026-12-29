@@ -16,9 +16,9 @@ test('all client projections are exact, scoped and complete',()=>{
   assert.deepEqual(c.baths.filter(x=>x.origin==='verified').map(x=>x.name),p.offers)
   assert.equal(c.baths.filter(x=>x.origin==='illustrative').length,Math.max(0,3-p.offers.length))
   assert.equal(c.locations[0].address,p.branch);assert.equal(c.questions[0].ask,p.ask)
-  for(const b of c.baths){assert.equal(b.photos.length,3);assert.ok(b.photos.every(x=>x.origin==='illustrative'));assert.ok(b.rates.every(x=>x.origin==='illustrative'))}
+  for(const b of c.baths){assert.ok(b.photos.length>=3);assert.ok(b.photos.every(x=>x.origin==='illustrative'||(b.origin==='verified'&&x.src.startsWith('/client-art/'+p.slug+'/'))));assert.ok(b.rates.every(x=>x.origin==='illustrative'))}
   const choice=choose({...empty,guests:'2'},c.baths[0].id,undefined,c.byId),s=inspect(choice,new Date(2026,1,1),c.byId)
-  assert.equal(s.bath?.name,p.offers[0]);assert.equal(s.total,s.rate!.amount!*(s.rate!.basis==='guest-entry'||s.rate!.basis==='guest-visit'?2:s.rate!.basis==='guest-day'?2*s.rate!.min:s.rate!.min))
+  assert.equal(s.bath?.name,p.offers[0]);assert.equal(s.total,s.rate!.amount!*(s.rate!.basis==='guest-entry'||s.rate!.basis==='guest-visit'?2:s.rate!.basis==='group-visit'?1:s.rate!.basis==='guest-day'?2*s.rate!.min:s.rate!.min))
   assert.equal(c.byId('lipa'),undefined);assert.equal(catalogue().byId('lipa')?.name,'Липа')
  }
 })
@@ -49,4 +49,17 @@ test('SPA budgets charge the illustrative visit per person, not per private room
   for(const duration of ['', '1','4']){const q=inspect({...s,duration},new Date(),c.byId);assert.equal(q.total,8000);assert.deepEqual(q.notices,[])}
   assert.equal(inspect({...s,guests:'0'},new Date(),c.byId).total,null)
  }
+})
+
+test('source-based illustrative rental budgets include the extra guest amount',()=>{
+ const drova=profiles.find(p=>p.brand==='DROVA')!,c=catalogue(drova)
+ const choice=choose({...empty,guests:'6'},c.baths[0].id,undefined,c.byId)
+ assert.equal(inspect(choice,new Date(),c.byId).total,(3500+2*500)*3)
+ const sunset=profiles.find(p=>p.brand==='От заката ДО рассвета')!,d=catalogue(sunset)
+ const other=choose({...empty,guests:'8'},d.baths[0].id,undefined,d.byId)
+ assert.equal(inspect(other,new Date(),d.byId).total,(1200+2*200)*2)
+ const nefrit=profiles.find(p=>p.brand==='Нефрит')!,n=catalogue(nefrit)
+ const group=choose({...empty,guests:'8'},n.baths[0].id,undefined,n.byId)
+ assert.equal(inspect(group,new Date(),n.byId).total,13000+2*1500)
+ assert.equal(inspect({...group,duration:'5'},new Date(),n.byId).total,null)
 })

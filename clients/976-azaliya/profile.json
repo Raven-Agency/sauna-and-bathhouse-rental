@@ -1,38 +1,59 @@
 {
   "brand": "Азалия",
   "branch": "Казань, ул. Нариманова, 15",
-  "direction": "Номер с сауной в Казани",
+  "direction": "Уютный номер с сауной",
   "offers": [
     "Запрос двухместного номера с сауной"
   ],
   "unit": "day",
-  "lead": "На сайте филиала на Нариманова в разделе повышенного комфорта указан двухместный номер с сауной. Узнайте, доступна ли именно эта категория на ваши даты.",
-  "ask": "Есть ли свободный двухместный номер с сауной и какова цена всего проживания?",
+  "lead": "Отель на Нариманова предлагает двухместный номер с сауной. Выберите даты и состав гостей, чтобы уточнить доступность и условия проживания.",
+  "ask": "Свободен ли двухместный номер с сауной на наши даты?",
   "features": [
     "Двухместное размещение",
-    "Сауна при номере"
+    "Сауна при номере",
+    "Кафе"
   ],
   "terms": [
     "Почасовую аренду отдельной сауны не предлагаем. Действующий тариф и доступность категории не опубликованы на открытой странице."
   ],
   "key": "976-azaliya",
-  "slug": "ved03e7087e0801",
-  "hours": null,
+  "slug": "r2-976-azaliya",
+  "hours": "Круглосуточно",
   "map": "https://yandex.com/maps/org/azaliya/203407110722/",
   "format": "stay",
   "official": "https://nar.azalya-hotel.ru/nomera/povyshennyy_komfort/dvukhmestnyy-nomer-s-saunoy/",
+  "phone": "+7 (927) 449-13-05",
   "palette": {
-    "action": "#00414b",
-    "action-over": "#00343c",
-    "coal": "#0f2829",
-    "selected": "#00414b",
-    "focus": "#00414b",
-    "paper": "#f1f0e2",
-    "panel": "#f7f6ee",
-    "surface": "#edebdb",
-    "border": "#9db3ad",
-    "strong-border": "#6c908f",
-    "inverted": "#fafbf5",
-    "light-action": "#beaa7f"
+    "coal": "#15333a",
+    "action": "#154c58",
+    "action-over": "#133942",
+    "selected": "#154854",
+    "focus": "#154e5c",
+    "paper": "#edeeea",
+    "panel": "#dde0db",
+    "surface": "#f7f7f4",
+    "border": "#cad4d3",
+    "strong-border": "#355c63",
+    "inverted": "#fefefe",
+    "light-action": "#e0e3db"
+  },
+  "logo": "verified-source-mark",
+  "gallery": [
+    {
+      "src": "/client-art/r2-976-azaliya/photo-1.webp",
+      "title": "Фото из материалов компании"
+    },
+    {
+      "src": "/client-art/r2-976-azaliya/photo-2.webp",
+      "title": "Фото из материалов компании"
+    },
+    {
+      "src": "/client-art/r2-976-azaliya/photo-3.webp",
+      "title": "Фото из материалов компании"
+    }
+  ],
+  "heroPhoto": {
+    "src": "/client-art/r2-976-azaliya/photo-1.webp",
+    "title": "Фото из материалов компании"
   }
 }

@@ -1,0 +1,59 @@
+{
+  "ask": "Сколько будет стоить аренда и доставка по указанному адресу на выбранные даты?",
+  "branch": "Казань и пригород · доставка к месту отдыха",
+  "direction": "Баня-бочка с доставкой",
+  "slug": "r2-1218-banya-na-kolesakh",
+  "lead": "Выберите передвижную баню и место отдыха. Баню привезут по указанному адресу в Казани или пригороде. В бане-бочке размещается компания из 4–6 человек.",
+  "features": [
+    "Доставка",
+    "Предбанник",
+    "Дрова и принадлежности"
+  ],
+  "format": "delivery",
+  "terms": [
+    "В сохранённой карточке указана аренда от 6 000 ₽ за сутки. Доставка рассчитывается индивидуально. Уточните действующую ставку перед заказом.",
+    "В описании указаны размеры бани 4 × 2 м и вместимость на 4–6 человек."
+  ],
+  "offers": [
+    "Кедровая баня-бочка",
+    "Баня «Викинг»",
+    "Банный чан на колёсах"
+  ],
+  "phone": "+7 (967) 467-55-39",
+  "official": "https://vk.ru/arendabanikzn",
+  "map": null,
+  "brand": "Баня на колёсах",
+  "unit": "day",
+  "hours": null,
+  "key": "1218-banya-na-kolesakh",
+  "palette": {
+    "coal": "#303b20",
+    "action": "#475c29",
+    "action-over": "#364421",
+    "selected": "#445728",
+    "focus": "#495f2a",
+    "paper": "#f1f0e6",
+    "panel": "#e3e2d5",
+    "surface": "#f9f8f2",
+    "border": "#d6d8c7",
+    "strong-border": "#5b6840",
+    "inverted": "#fefefe",
+    "light-action": "#e7e5d4"
+  },
+  "logo": "verified-source-mark",
+  "gallery": [
+    {
+      "src": "/client-art/r2-1218-banya-na-kolesakh/photo-1.webp",
+      "title": "Фото из материалов компании"
+    },
+    {
+      "src": "/client-art/r2-1218-banya-na-kolesakh/photo-2.webp",
+      "title": "Фото из материалов компании"
+    },
+    {
+      "src": "/client-art/r2-1218-banya-na-kolesakh/photo-3.webp",
+      "title": "Фото из материалов компании"
+    }
+  ],
+  "heroIllustration": "/variant-art/v1/mobile-barrel.webp"
+}

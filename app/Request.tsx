@@ -32,7 +32,7 @@ function VisitFields(){
  <div className="fields" onInvalidCapture={validate}>
   <label>Число гостей <input {...props('guests')} required inputMode="numeric" pattern="[1-9][0-9]{0,2}" placeholder="От 1"/>
    <Problem id={key+'guests-problem'} text={touched?problems.guests:undefined}/></label>
-  <label>Дата приезда<input {...props('date')} type="date" min={today||undefined}/>
+  <label>{profile?.format==='delivery'?'Дата доставки':profile?.format==='master'?'Дата встречи':'Дата приезда'}<input {...props('date')} type="date" min={today||undefined}/>
    <Problem id={key+'date-problem'} text={problems.date}/></label>
   <label>Срок{rate?s.unit==='hour'?', часов':', суток':''}
    <span className="unit-field"><input {...props('duration')} inputMode="numeric" pattern="[1-9][0-9]{0,2}" placeholder={rate?minimum(rate):'Пока не знаю'}/>
@@ -54,7 +54,7 @@ function VisitFields(){
  </>
 }
 export function Inquiry(){
- const {useFields,setFields,show,toggleTopic,data:{byId,noteTopics,project}}=useScope()
+ const {useFields,setFields,show,toggleTopic,profile,data:{byId,noteTopics,project}}=useScope()
 
  const s=useFields()
  return <form id="request-form" autoComplete="off" onSubmit={e=>{
@@ -68,7 +68,7 @@ export function Inquiry(){
    {s.topics.map(id=><button type="button" key={id} onClick={()=>toggleTopic(id)} title="Убрать вопрос">{noteTopics.find(t=>t.id===id)?.ask}<Icon id="close"/><span className="sr">Убрать вопрос</span></button>)}
   </div>}
   <div className="final-fields">
-   <label>Пожелания<textarea id="visit-notes" rows={2} placeholder="Что ещё уточнить?" value={s.notes} onChange={e=>setFields({notes:e.target.value})}/></label>
+   <label>{profile?.format==='delivery'?'Адрес доставки и пожелания':profile?.format==='master'?'Место парения и пожелания':'Пожелания'}<textarea id="visit-notes" rows={2} placeholder={profile?.format==='delivery'?'Укажите адрес или ориентир доставки':profile?.format==='master'?'Где удобно встретиться и какая программа интересует?':'Что ещё уточнить?'} value={s.notes} onChange={e=>setFields({notes:e.target.value})}/></label>
    <div><button type="submit" className="pill light">Подготовить сообщение <Arrow/></button>
    <small>Ничего не отправится. Это не бронь.</small></div>
   </div>

@@ -7,14 +7,15 @@ import {catalogue,type Profile} from './profile'
 import {ProfileScope} from './ProfileScope'
 import {Airlock} from './motion/Airlock'
 import {Motion} from './motion/Motion'
-import {currency,minimum,nav,rateText,slots,process,extraAbout,type Bath} from './catalog'
+import {currency,minimum,rateText,slots,process,extraAbout,type Bath} from './catalog'
+import {choose,empty,inspect} from './logic'
 function local(p?:Profile){return !!p?.format&&p.format!=='rental-platform'}
 type PP={profile?:Profile}
 
 
 
 function Header({profile}:PP){
- const {occasions,project}=catalogue(profile)
+ const {occasions,project,navigation:nav}=catalogue(profile)
  return <header id="site-header">
   <Brand slug={profile?.slug} name={profile?.brand}/>
   <nav aria-label="Разделы" id="main-nav">{nav.slice(0,slots.navigation).map(([label,id])=><a href={'#'+id} key={id}>{label}</a>)}
@@ -28,18 +29,19 @@ function Hero({profile}:PP){
  const {occasions,project}=catalogue(profile)
  return <>
  <section id="hero" aria-labelledby="hero-heading">
-  <Landscape slug={profile?.slug}/><Header profile={profile}/>
+  <Landscape slug={profile?.slug} heroPhoto={profile?.heroPhoto?.src} heroIllustration={profile?.heroIllustration}/><Header profile={profile}/>
   <div className="hero-copy"><h1 id="hero-heading"><Art art="headline" source={profile?"/client-art/"+profile.slug+"/headline.svg":undefined} alt={project.heading} sizes="(max-width:700px) 72vw, 31vw" early/></h1>
    <p>{project.tagline}</p>
    <a className="pill light" href="#baths" id="choose-bath">{profile?.format==="rental-platform"?"Выбрать дом":local(profile)?"Выбрать формат":"Выбрать баню"} <Arrow/></a>
   </div>
+  {profile&&<small className="hero-visual-caption">{profile.heroPhoto?profile.heroPhoto.title:'Иллюстрация · не фото объекта'}</small>}
   <div id="visit-types" role="group" aria-label="Выберите повод">
    {occasions.slice(0,slots.occasions).map(o=><Occasion key={o.id} target={o.target}>
     <Icon id={o.icon} className="etching"/><span><strong>{o.title}</strong><small>{o.sub}</small></span><Arrow straight/>
    </Occasion>)}
   </div>
  </section>
- <div className="hero-notes">{profile&&<small className="note">Концепт для «{profile.brand}». Пейзаж и интерьеры — иллюстрации, не виды площадки.</small>}<span id="note-visit-types"><Note id="hero" photo/></span></div>
+ <div className="hero-notes">{profile&&<small className="note">Демонстрация для «{profile.brand}». {profile.heroPhoto?profile.heroPhoto.title+'. Фоновый пейзаж — иллюстрация.':'Пейзаж и интерьеры — иллюстрации, не виды площадки.'}</small>}<span id="note-visit-types"><Note id="hero" photo={!profile?.heroPhoto}/></span></div>
  </>
 }
 function About({profile}:PP){
@@ -47,7 +49,7 @@ function About({profile}:PP){
  return <section id="about-complex" className="block">
   <div className="about-grid"><div className="about-intro"><Title cap={profile?.format==="rental-platform"?"О подборке":local(profile)?"О визите":"О комплексе"} text={mainCopy.about}/><p>{about.desc}</p></div>
    <Courtyard client={!!profile}/>
-   <div className="about-list"><Zones/>{subjectRoom&&<View id={subjectRoom.id} tone="pill dark">Посмотреть помещения <Arrow/></View>}</div>
+   <div className="about-list"><Zones/>{subjectRoom&&<View id={subjectRoom.id} tone="pill dark">{local(profile)?'Посмотреть формат':'Посмотреть помещения'} <Arrow/></View>}</div>
    <div className="highlights"><Fold id="highlight-list" limit={slots.highlights} label="Весь состав">
    {about.highlights.map(h=><div className="highlight" key={h.id}><Icon id={h.icon}/><div><strong>{h.title}</strong><p>{h.body}</p></div></div>)}
    </Fold></div>
@@ -63,10 +65,10 @@ function Card({bath:b,profile}:{bath:Bath;profile?:Profile}){
  const price=b.rates[0]
  return <article id={'bath-'+b.id} className="bath-card">
  <View id={b.id} tone="see">
-  <Facade theme={b.art}/>
+  {b.photos[0]?.origin==='verified'?<><Interior src={b.photos[0].src} card/><small className="source-caption">{b.photos[0].title}</small></>:<Facade theme={b.art}/>}
   <span className="card-details">
    <span className="room-name"><strong>{b.name}</strong> {b.kind}</span>
-   <span className="capacity">{profile?.format==='spa-visit'?<><span>Визит в комплекс</span><span>Без аренды зала</span><span>Условия по запросу</span></>:<><span>{profile?"* Пример. ":""}За столом: {b.table}</span><span>В парной: {b.steam}</span><span>{b.beds?'На ночь: '+b.beds:'Без ночёвки'}</span></>}</span>
+   <span className="capacity">{profile?.format==='spa-visit'||profile?.format==='master'?<><span>{profile.format==='master'?'Программа парения':'Визит в комплекс'}</span><span>Условия по запросу</span></>:profile?.format==='delivery'?<><span>Доставка к месту отдыха</span><span>Срок и адрес по запросу</span></>:<><span>{profile?"* Пример. ":""}За столом: {b.table}</span><span>В парной: {b.steam}</span><span>{b.beds?'На ночь: '+b.beds:'Без ночёвки'}</span></>}</span>
    <span className="card-price"><strong>{price?rateText(price):'Уточнить стоимость'}</strong> {price&&minimum(price)} <Arrow straight/></span>
    <span className="sr">{profile?.format==="rental-platform"?"Посмотреть дом":local(profile)?"Посмотреть вариант":"Посмотреть зал"}</span>
   </span>
@@ -79,7 +81,7 @@ function Catalog({profile}:PP){
  return <section id="baths" className="block ruled">
   <div className="section-lead"><Title cap={profile?.format==="rental-platform"?"Дома с баней":local(profile)?"Варианты визита":"Бани и сауны"} text={mainCopy.catalog}/><a href="#rates" className="pill line">Сравнить цены <Arrow/></a></div>
   <Fold id="bath-grid" className="catalog" label="Показать ещё" limit={slots.baths} batched>{baths.map(b=><Card key={b.id} bath={b} profile={profile}/>)}</Fold>
-  <Note id="baths" photo price>{profile?"* Названия с пометкой «Пример», числа мест и ставки условны. Уточните реальные условия у площадки.":undefined}</Note>
+  <Note id="baths" photo={!profile?.gallery?.length} price>{profile?"* Названия с пометкой «Пример», числа мест и ставки условны. Фото подписаны отдельно; остальные изображения иллюстративные. Уточните реальные условия у площадки.":undefined}</Note>
  </section>
 }
 function Example({profile}:PP){
@@ -90,8 +92,12 @@ function Example({profile}:PP){
  {examples.map(x=>{
   const b=byId(x.bathId),rate=b?.rates[0]
   if(!b)return null
+  const length=Math.max(rate?.min??1,x.hours)
+  const choice=choose({...empty,guests:'2'},b.id,rate?.id,byId)
+  const budget=inspect({...choice,duration:rate?.basis==='guest-entry'?'':String(length)},new Date(),byId).total
+  const exampleFormat=profile?.format==='delivery'?'Доставка':profile?.format==='master'?'Парение':profile?.format==='stay'||profile?.format==='rental-platform'?'Проживание':'Визит'
   return <div key={x.id} className="example" data-room={b.id}>
-  <dl>{(profile?.format==='spa-visit'?[['people','гостей','2'],['bench','формат','Визит'],['clock','время','По запросу'],['tag','пример на двоих',currency(2000)]]:[
+  <dl>{(profile?[['people','гостей','2'],['bench','вариант',exampleFormat],['clock','срок',rate?.basis==='guest-entry'?'По запросу':length+(rate?.unit==='day'?' сут.':' ч')],['tag','пример бюджета',budget==null?'Уточнить':currency(budget)]]:[
    ['table','за столом',String(b.table)],['bench','в парной',String(b.steam)],['clock',local(profile)?'длительность':'срок аренды',profile&&rate?.unit==='day'?x.hours+' сут.':x.hours+(x.hours===3?' часа':' ч')],['tag',local(profile)?'пример бюджета':'за весь зал',rate?.amount?currency(rate.amount*(rate.basis==='guest-visit'?1:x.hours)):'Уточнить']
   ]).map(([icon,t,v])=><div key={icon}><Icon id={icon}/><dt>{t}</dt><dd>{v}</dd></div>)}</dl>
   <small>«{b.name}». {project.priceNote}</small>
@@ -142,8 +148,8 @@ function Features({profile}:PP){
   <section id="what-to-bring" className="feature right">
    <div className="feature-copy">
     <Title cap="Перед поездкой" text={mainCopy.essentials}/>
-    <p>Возьмите нескользящие тапочки, полотенце и сменную одежду.</p>
-    <p>{profile?.format==='spa-visit'?'Спросите, что входит в посещение и когда открыты интересующие вас зоны.':'Если хотите попариться с веником, уточните, можно ли принести свой.'}</p>
+    <p>{profile?.format==='delivery'?'Укажите место доставки и проверьте, где можно разместить передвижную баню.':profile?.format==='master'?'Опишите пожелания по парению, число гостей и место встречи.':'Возьмите нескользящие тапочки, полотенце и сменную одежду.'}</p>
+    <p>{profile?.format==='delivery'?'Уточните стоимость доставки и состав принадлежностей.':profile?.format==='master'?'Согласуйте программу и необходимые принадлежности с мастером.':profile?.format==='spa-visit'?'Спросите, что входит в посещение и когда открыты интересующие вас зоны.':'Если хотите попариться с веником, уточните, можно ли принести свой.'}</p>
     <a className="pill dark" href="#visit-request">{project.inquiry} <Arrow/></a>
    </div>
    <Interior src="lipa-2" feature/>
@@ -185,7 +191,7 @@ function Contacts({profile}:PP){
  </section>
 }
 function Footer({profile}:PP){
- const {project,baths}=catalogue(profile)
+ const {project,baths,navigation:nav}=catalogue(profile)
  return <footer id="site-footer">
   <div id="demo-notes"><Brand footer slug={profile?.slug} name={profile?.brand}/><p>{project.concept}. Черновик запроса остаётся в вашем браузере.</p><a href="#hero">К началу <Icon id="up"/></a></div>
   <div><strong>Разделы</strong><Fold id="footer-main" label="Ещё" limit={slots.footer}>{nav.slice(0,3).map(([title,id])=><a key={id} href={'#'+id}>{title}</a>)}</Fold></div>
@@ -198,7 +204,7 @@ function Footer({profile}:PP){
 export function Site({profile}:PP){
  const {mainCopy}=catalogue(profile)
  return <ProfileScope key={profile?.key??"reference"} profile={profile}><>{profile?.palette&&<style>{'html:has(main[data-customer-root="'+profile.slug+'"]){'+Object.entries(profile.palette).filter(([k,v])=>['coal','action','action-over','selected','focus','paper','panel','surface','border','strong-border','inverted','light-action'].includes(k)&&/^#[0-9a-f]{6}$/.test(v)).map(([k,v])=>'--'+k+':'+v).join(';')+'}'}</style>}</><Airlock official={!!profile?.logo} brand={profile?.brand} mask={profile?"/client-art/"+profile.slug+"/brand.svg":undefined}/><a href="#baths" className="skip">{local(profile)?"Перейти к выбору формата":"Перейти к выбору бани"}</a>
- <main data-customer-root={profile?.slug}><Hero profile={profile}/><About profile={profile}/>
+ <main data-customer-root={profile?.slug} data-brand-palette={profile?.palette?true:undefined}><Hero profile={profile}/><About profile={profile}/>
  <div id="comparison">
   <button type="button" className="skip read-inline">Читать разделы подряд без закрепления</button>
   <div className="compare-stage"><Catalog profile={profile}/><Example profile={profile}/><Rates profile={profile}/></div>

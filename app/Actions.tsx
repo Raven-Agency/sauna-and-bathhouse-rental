@@ -1,6 +1,6 @@
 'use client'
 import {useEffect,useLayoutEffect,useRef,useState,Children,type ReactNode} from 'react'
-import {nav,slots} from './catalog'
+import {slots} from './catalog'
 import {Arrow,Icon,Note} from './Marks'
 import {useScope} from './ProfileScope'
 
@@ -59,7 +59,7 @@ export function AreaLink(){
  const {useFields,profile,data:{byId,defaultRoom,areaNames}}=useScope()
 
  const s=useFields(),bath=byId(s.room)??defaultRoom
- return <><p>{profile?.format==='spa-visit'?'Выберите, о какой зоне или услуге хотите спросить перед визитом.':'Загляните в парную, посмотрите, где ополоснуться и собраться за чаем.'}</p>
+ return <><p>{profile?.format==='delivery'?'Уточните, как проходит доставка и что входит в аренду.':profile?.format==='master'?'Уточните, что входит в программу и где пройдёт встреча.':profile?.format==='spa-visit'?'Выберите, о какой зоне или услуге хотите спросить перед визитом.':'Загляните в парную, посмотрите, где ополоснуться и собраться за чаем.'}</p>
  <Fold id="all-areas" className="ticks" label="Все зоны" limit={slots.areas}>{areaNames.map(name=><span key={name}><Icon id="tick"/>{name}</span>)}</Fold>
  {bath&&<View id={bath.id} tone="pill dark">Посмотреть, что внутри <Arrow/></View>}</>
 }
@@ -89,7 +89,7 @@ export function Sheet({id,children,label,title,style=''}:{id:string;label:string
  </dialog>
 }
 function Menu(){
- const {hide,jump,occasion,data:{occasions}}=useScope()
+ const {hide,jump,occasion,data:{occasions,navigation:nav}}=useScope()
 
  return <Sheet id="mobile-menu" title="Меню" label="Меню" style="menu-sheet"><nav>
  {[...nav,['Способы связи','contacts']].map(([label,id])=><a href={'#'+id} key={label} onClick={e=>{e.preventDefault();hide(()=>jump(id))}}>{label}<Icon id="up"/></a>)}

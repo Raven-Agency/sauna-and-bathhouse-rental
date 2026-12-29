@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import {EveningLight} from './motion/EveningLight'
+import {EveningLight,VariantEveningLight} from './motion/EveningLight'
 import {efficient} from './efficient'
 import {artSizes} from './art-sizes'
 import {editioned} from './art-delivery'
@@ -15,13 +15,14 @@ export function Art({source,art,slot,role='',sizes='100vw',alt='',early=false,pr
    <Image src={source??editioned('/art/'+(art==='poster'?'poster-type':art)+(vector?'.svg':efficient.includes(art)?'.avif':'.webp'))} width={dimensions[0]} height={dimensions[1]} alt={alt} sizes={sizes}
    unoptimized={!!source||dimensions.length===2} preload={priority} fetchPriority={priority?'high':undefined} loading={priority?undefined:early?'eager':'lazy'} draggable={false}/>
    {art==='bor-hero'&&role==='hero-house'&&<EveningLight/>}
-   {art==='poster'&&<svg aria-hidden="true" className="sign-stop" xmlns="http://www.w3.org/2000/svg" width="1404.000000" height="317.000000" viewBox="0 0 1404.000000 317.000000" preserveAspectRatio="xMidYMid meet"><g transform="translate(0.000000,317.000000) scale(0.100000,-0.100000)" fill="#fefefe" stroke="none"><path d="M13480 911 c-205 -65 -326 -256 -290 -460 32 -183 161 -312 344 -344 324 -55 576 290 431 590 -86 179 -300 274 -485 214z"/></g></svg>}
+   {art==='bor-hero'&&role==='hero-house hero-illustration'&&source&&<VariantEveningLight source={source}/>}
+   {art==='poster'&&<svg aria-hidden="true" className="sign-stop" xmlns="http://www.w3.org/2000/svg" width="1404.000000" height="317.000000" viewBox="0 0 1404.000000 317.000000" preserveAspectRatio="xMidYMid meet">{!source&&<g transform="translate(0.000000,317.000000) scale(0.100000,-0.100000)" fill="#fefefe" stroke="none"><path d="M13480 911 c-205 -65 -326 -256 -290 -460 32 -183 161 -312 344 -344 324 -55 576 290 431 590 -86 179 -300 274 -485 214z"/></g>}</svg>}
   </span>
  </span>
 }
 const full='(max-width: 700px) 118vw, 100vw'
 const inward='(max-width: 700px) 29vw, 22vw'
-export function Landscape({slug}:{slug?:string}={}){
+export function Landscape({slug,heroPhoto,heroIllustration}:{slug?:string;heroPhoto?:string;heroIllustration?:string}={}){
  return <div className="scene forest" data-scene="hero-landscape" aria-hidden="true">
   <Art art="sky" role="sky cover" sizes={full} early/>
   <Art art="valley" role="valley cover" sizes={full} priority/>
@@ -34,7 +35,7 @@ export function Landscape({slug}:{slug?:string}={}){
   <Art art="spruce" role="spruce" sizes={inward} early/>
   <Art art="stone" role="stone cover" sizes={full} priority/>
   <Art art="poster" source={slug?"/client-art/"+slug+"/poster.svg":undefined} role="poster" sizes="92vw" early/>
-  <Art art="bor-hero" role="hero-house" sizes="(max-width:700px) 96vw, 66vw" early support/>
+  <Art art="bor-hero" source={heroIllustration??heroPhoto} role={heroIllustration?'hero-house hero-illustration':heroPhoto?'hero-house hero-photo':'hero-house'} sizes="(max-width:700px) 96vw, 66vw" early support={!heroPhoto}/>
   <Art art="boulder" role="boulder" sizes={inward} early support/>
   <Art art="brush" role="brush" sizes={inward} early support/>
   <span data-plane="type-shelter" className="shelter"/>
@@ -66,7 +67,7 @@ export function Facade({theme}:{theme:Theme}){
   <Art art={theme==='lipa'?'brush':'boulder'} role="edge" sizes="(max-width:700px) 28vw, 10vw" support/>
  </span>
 }
-export function Interior({src,feature=false}:{src:string;feature?:boolean}){
+export function Interior({src,feature=false,card=false}:{src:string;feature?:boolean;card?:boolean}){
  // The room photos are about 2:1, but their display windows can be much
  // taller. Size the source for the full cover image, including overscan,
  // rather than just for the width left visible by the crop.
@@ -74,6 +75,7 @@ export function Interior({src,feature=false}:{src:string;feature?:boolean}){
   ?'(max-width:700px) calc(155vw - 32px), (max-width:1120px) 77vw, 47vw'
   :'(max-width:700px) calc(147vw - 68px), (max-width:780px) 116vw, (max-width:1120px) 87vw, 790px'
  const heater=src==='kamen-0'
+ if(src.startsWith('/client-art/'))return <span className={'scene room '+(card?'source-card':feature?'feature-room':'gallery-room')} data-scene={src} role="img" aria-label="Фотография из материалов организации"><Art art="lipa-0" source={src} role="cover shell" sizes={card?'(max-width:700px) 92vw, 29vw':sizes} early={!feature&&!card}/></span>
  const movable:Record<string,string>={'lipa-1':'lipa-table','kamen-1':'kamen-table','bor-1':'sofa','bor-2':'bed'}
  return <span className={'scene room '+(feature?'feature-room':'gallery-room')} data-scene={src} role="img" aria-label={feature?heater?'Тёмная парная с каменкой и ковшом':'Душевая в светлой деревянной отделке':'Интерьер, иллюстрация'}>
   <Art art={src} role="cover shell" sizes={sizes} early={!feature}/>

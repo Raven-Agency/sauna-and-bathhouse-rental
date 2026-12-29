@@ -1,14 +1,14 @@
 {
   "brand": "Глэмпинг Сосны",
   "branch": "Татарстан, Верхнеуслонский район, Вахитовское сельское поселение, 783",
-  "direction": "Баня и чан среди сосен",
+  "direction": "Отдых среди сосен с баней и чаном",
   "offers": [
     "Баня в глэмпинге",
     "Чан возле дома"
   ],
   "unit": "hour",
-  "lead": "У домиков в сосновом лесу можно провести время в бане или выбрать горячий чан. Эти услуги указаны отдельно от проживания.",
-  "ask": "К какому дому можно добавить чан и когда свободна баня?",
+  "lead": "В глэмпинге «Сосны» можно обсудить баню и горячий чан рядом с домиками. Выберите вариант отдыха и уточните условия на желаемые даты.",
+  "ask": "Какие банные опции доступны при проживании на выбранные даты?",
   "features": [
     "Бани на территории",
     "Чаны рядом с домиками"
@@ -17,23 +17,43 @@
     "Баня и чан перечислены в отдельных разделах дополнительных услуг; не все варианты включены в проживание."
   ],
   "key": "1225-sosny",
-  "slug": "v500b8a02e3f3b5",
+  "slug": "r2-1225-sosny",
   "hours": null,
   "map": "https://yandex.com/maps/org/glemping_sosny/128229552473/",
   "format": "visit",
   "official": "https://xn--80aejlxegibjdie.xn--p1ai/",
   "palette": {
-    "action": "#424c2d",
-    "action-over": "#353d24",
-    "coal": "#262c1f",
-    "selected": "#424c2d",
-    "focus": "#424c2d",
-    "paper": "#f2f0df",
-    "panel": "#f7f6ec",
-    "surface": "#eeebd8",
-    "border": "#b4b7a1",
-    "strong-border": "#91967d",
-    "inverted": "#fafbf5",
-    "light-action": "#b9ac79"
-  }
+    "coal": "#303726",
+    "action": "#475334",
+    "action-over": "#363e28",
+    "selected": "#444f32",
+    "focus": "#495635",
+    "paper": "#f1efe7",
+    "panel": "#e3e1d7",
+    "surface": "#f9f7f2",
+    "border": "#d6d6c9",
+    "strong-border": "#5b6248",
+    "inverted": "#fefefe",
+    "light-action": "#e7e4d6"
+  },
+  "logo": "verified-source-mark",
+  "gallery": [
+    {
+      "src": "/client-art/r2-1225-sosny/photo-1.webp",
+      "title": "Фото из материалов компании"
+    },
+    {
+      "src": "/client-art/r2-1225-sosny/photo-2.webp",
+      "title": "Фото из материалов компании"
+    },
+    {
+      "src": "/client-art/r2-1225-sosny/photo-3.webp",
+      "title": "Фото из материалов компании"
+    }
+  ],
+  "heroPhoto": {
+    "src": "/client-art/r2-1225-sosny/photo-1.webp",
+    "title": "Фото из материалов компании"
+  },
+  "phone": "+7 (917) 224-27-17"
 }

@@ -2,7 +2,7 @@
   "key": "1231-maximus-progressive",
   "brand": "Maximus Progressive",
   "branch": "Казань, ул. Минская, 9",
-  "direction": "Банный комплекс клуба",
+  "direction": "Банный комплекс фитнес-клуба",
   "offers": [
     "Финская сауна",
     "Хаммам",
@@ -13,8 +13,8 @@
     "Финская сауна",
     "Соляная комната"
   ],
-  "lead": "После тренировки в клубе на Минской можно зайти в банный комплекс. Для гостевого визита стоит заранее уточнить доступ в каждую зону.",
-  "ask": "Входит ли банный комплекс в гостевой визит и какие зоны будут доступны в выбранный день?",
+  "lead": "В Maximus Progressive есть хаммам, финская сауна и соляная комната. Выберите интересующую зону и выясните условия доступа в рамках посещения фитнес-клуба.",
+  "ask": "Какие клубные условия дают доступ к выбранной банной зоне?",
   "terms": [
     "Гостевой визит относится к фитнес-клубу. Сауна, хаммам и соляная комната не заявлены как отдельные помещения в аренду."
   ],
@@ -23,21 +23,36 @@
   "format": "spa-visit",
   "unit": "hour",
   "hours": null,
-  "slug": "v11cfab9ea295af",
-  "logo": "official",
+  "slug": "r2-1231-maximus-progressive",
+  "phone": "+7 (843) 208-60-60",
   "palette": {
-    "action": "#17616a",
-    "action-over": "#13575d",
-    "coal": "#202324",
-    "selected": "#13575d",
-    "focus": "#17616a",
-    "paper": "#f0f5f4",
-    "panel": "#fafafa",
-    "surface": "#f0f5f4",
-    "border": "#999090",
-    "strong-border": "#837679",
-    "inverted": "#fdfafc",
-    "light-action": "#83cbce"
+    "coal": "#1a3b3d",
+    "action": "#1e5b5e",
+    "action-over": "#194446",
+    "selected": "#1d5659",
+    "focus": "#1e5f62",
+    "paper": "#eef0ea",
+    "panel": "#dee2dc",
+    "surface": "#f7f8f4",
+    "border": "#ccd8d4",
+    "strong-border": "#3c6868",
+    "inverted": "#fefefe",
+    "light-action": "#e1e5dc"
   },
-  "phone": "+7 (843) 208-60-60"
+  "logo": "verified-source-mark",
+  "gallery": [
+    {
+      "src": "/client-art/r2-1231-maximus-progressive/photo-1.webp",
+      "title": "Фото из материалов компании"
+    },
+    {
+      "src": "/client-art/r2-1231-maximus-progressive/photo-2.webp",
+      "title": "Фото из материалов компании"
+    },
+    {
+      "src": "/client-art/r2-1231-maximus-progressive/photo-3.webp",
+      "title": "Фото из материалов компании"
+    }
+  ],
+  "heroIllustration": "/variant-art/v1/sauna-interior.webp"
 }

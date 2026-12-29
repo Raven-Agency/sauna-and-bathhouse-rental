@@ -1,13 +1,13 @@
 {
   "brand": "Санаторий Нехама",
   "branch": "Казань, лесной массив Петровский",
-  "direction": "Выходные с банным отдыхом",
+  "direction": "Отдых в санатории Нехама",
   "offers": [
     "Тур «Оздоровление»"
   ],
   "unit": "day",
-  "lead": "В программе с проживанием и питанием можно выбрать процедуры. В их перечне есть сауна, русская баня и кедровая бочка. Это часть тура, а не отдельный зал в аренду.",
-  "ask": "Какие из перечисленных банных процедур доступны в выбранные дни тура?",
+  "lead": "Санаторий «Нехама» предлагает программу с проживанием. Уточните даты заезда, состав и доступность банных процедур в рамках выбранной программы.",
+  "ask": "Какие банные и оздоровительные процедуры доступны в выбранные даты?",
   "features": [
     "Сауна",
     "Русская баня",
@@ -17,9 +17,43 @@
     "Состав процедур и расписание подтверждает санаторий. Банный блок здесь относится к программе пребывания; самостоятельное посещение не обещается."
   ],
   "key": "1233-nehama",
-  "slug": "v618054ab63347e",
+  "slug": "r2-1233-nehama",
   "hours": null,
   "map": null,
   "format": "program",
-  "official": "https://mednehama.ru/programma/tur-ozdorovlenie-tur-vyhodnogo-dnya/"
+  "official": "https://mednehama.ru/programma/tur-ozdorovlenie-tur-vyhodnogo-dnya/",
+  "palette": {
+    "coal": "#222f45",
+    "action": "#2e446d",
+    "action-over": "#243350",
+    "selected": "#2c4168",
+    "focus": "#2f4672",
+    "paper": "#efeeeb",
+    "panel": "#e0dfde",
+    "surface": "#f8f7f4",
+    "border": "#d0d2d8",
+    "strong-border": "#485673",
+    "inverted": "#fefefe",
+    "light-action": "#e3e2de"
+  },
+  "logo": "verified-source-mark",
+  "gallery": [
+    {
+      "src": "/client-art/r2-1233-nehama/photo-1.webp",
+      "title": "Фото из материалов компании"
+    },
+    {
+      "src": "/client-art/r2-1233-nehama/photo-2.webp",
+      "title": "Фото из материалов компании"
+    },
+    {
+      "src": "/client-art/r2-1233-nehama/photo-3.webp",
+      "title": "Фото из материалов компании"
+    }
+  ],
+  "heroPhoto": {
+    "src": "/client-art/r2-1233-nehama/photo-1.webp",
+    "title": "Фото из материалов компании"
+  },
+  "phone": "+7 (843) 223-06-39"
 }

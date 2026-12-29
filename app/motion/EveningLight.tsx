@@ -24,3 +24,15 @@ export function EveningLight(){
   <g clipPath="url(#deck-echo)" opacity=".8"><rect className="fire-track echo" x="0" y="359" width="489" height="40" fill="url(#warm-glass)"/></g>
  </svg>
 }
+
+const variantLightMasks:Record<string,string>={
+ 'mobile-barrel.webp':'M743 94 Q860 53 1000 104 L1028 255 Q980 296 770 278 Z M552 86 L602 82 L602 248 L552 248 Z',
+ 'indoor-sauna.webp':'M75 132 H470 V166 H75 Z M86 234 H461 V261 H86 Z M684 270 L1045 258 L1090 326 L698 342 Z',
+ 'sauna-interior.webp':'M270 151 H814 V184 H270 Z M275 270 H866 V303 H275 Z',
+ 'master-kit.webp':'M44 190 Q148 148 248 219 L245 247 L97 255 Z M330 80 L504 82 L535 222 L320 206 Z'
+}
+export function VariantEveningLight({source}:{source:string}){
+ const mask=variantLightMasks[source.split('/').pop()??'']
+ if(!mask)return null
+ return <svg className="window-light" viewBox="0 0 1150 432.63" preserveAspectRatio="none" focusable="false" aria-hidden="true"><defs><clipPath id="variant-light-mask"><path d={mask}/></clipPath><linearGradient id="variant-warm-light"><stop stopColor="#ffd29b" stopOpacity="0"/><stop offset=".54" stopColor="#ffd794" stopOpacity=".23"/><stop offset="1" stopColor="#ffbd77" stopOpacity="0"/></linearGradient></defs><g clipPath="url(#variant-light-mask)"><rect className="fire-track" x="0" y="45" width="640" height="320" fill="url(#variant-warm-light)"/></g></svg>
+}

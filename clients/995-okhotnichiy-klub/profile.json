@@ -2,16 +2,19 @@
   "key": "995 — Охотничий клуб",
   "brand": "Охотничий клуб",
   "branch": "Казань, Ново-Давликеевская улица, 140",
-  "lead": "В клубе баню выбирают вместе с домом. В одном доме есть русская баня, в другом — хаммам и финская сауна.",
-  "ask": "Какой из домов свободен на нужные сутки и какие условия проживания компании?",
-  "direction": "Гостевые дома с баней, сауной или хаммамом",
+  "lead": "В «Охотничьем клубе» выбор дома зависит от желаемой парной и водной зоны. Сравните оснащение и укажите даты для уточнения стоимости.",
+  "ask": "Какой дом свободен на наши даты и что входит в его аренду?",
+  "direction": "Дом с парной для компании",
   "offers": [
-    "Дом с русской баней",
-    "Дом с хаммамом и финской сауной"
+    "Дом № 1 с русской баней",
+    "Дом № 2 с бассейном и хаммамом",
+    "Дом № 3 с финской сауной",
+    "Дом № 5 с русской баней и чаном",
+    "Дом № 6 с русской баней"
   ],
   "unit": "day",
-  "slug": "va0038d16512ab5",
-  "hours": null,
+  "slug": "r2-995-okhotnichiy-klub",
+  "hours": "Круглосуточно",
   "map": "https://yandex.ru/maps/org/okhotnichiy_klub/31489053318/",
   "features": [
     "Хаммам",
@@ -22,20 +25,36 @@
   "terms": [
     "Русская баня и сочетание хаммама с финской сауной относятся к разным домам. Уточняйте количество спальных мест именно в выбранном доме."
   ],
-  "logo": "brand.svg",
+  "official": "https://sportingkazan.ru/",
+  "format": "stay",
+  "phone": "+7 (987) 225-45-45",
   "palette": {
-    "coal": "#365541",
-    "action": "#3c6049",
-    "action-over": "#294132",
-    "selected": "#365240",
-    "focus": "#3c6049",
-    "paper": "#f7f7f2",
-    "panel": "#eeeee6",
-    "surface": "#fbfbf9",
-    "border": "#ccd1c6",
-    "strong-border": "#6d7f6e",
-    "inverted": "#fcfaf6",
-    "light-action": "#f9f9f5"
+    "coal": "#26372b",
+    "action": "#34533c",
+    "action-over": "#293e2e",
+    "selected": "#324f3a",
+    "focus": "#36563e",
+    "paper": "#f0efe8",
+    "panel": "#e1e1d8",
+    "surface": "#f8f7f3",
+    "border": "#d2d6cc",
+    "strong-border": "#4d624e",
+    "inverted": "#fefefe",
+    "light-action": "#e4e4d7"
   },
-  "official": "https://sportingkazan.ru/"
+  "logo": "verified-source-mark",
+  "gallery": [
+    {
+      "src": "/client-art/r2-995-okhotnichiy-klub/photo-1.webp",
+      "title": "Фото из материалов компании"
+    },
+    {
+      "src": "/client-art/r2-995-okhotnichiy-klub/photo-2.webp",
+      "title": "Фото из материалов компании"
+    },
+    {
+      "src": "/client-art/r2-995-okhotnichiy-klub/photo-3.webp",
+      "title": "Фото из материалов компании"
+    }
+  ]
 }

@@ -2,37 +2,56 @@
   "key": "993 — Татарская баня - Кунак мунчасы",
   "brand": "Кунак мунчасы",
   "branch": "Казань, Каюма Насыри, 13",
-  "lead": "В клубе есть программы для двоих различной продолжительности. Состав группы и дополнительных участников стоит согласовать заранее.",
-  "ask": "Как отличаются программы для двоих и возможна ли доплата за дополнительных гостей?",
-  "direction": "Татарская баня, чан и отдых компании",
+  "lead": "Выберите программу на три, четыре или пять часов. В запросе можно заранее согласовать парение с мастером и состав компании.",
+  "ask": "Какая программа на выбранную длительность подходит нашей компании?",
+  "direction": "Татарская баня и парение",
   "offers": [
     "Программа на три часа",
     "Программа на четыре часа",
     "Программа на пять часов"
   ],
   "unit": "hour",
-  "slug": "v0be4e84d8a763c",
-  "hours": null,
+  "slug": "r2-993-kunak-munchasy",
+  "hours": "Круглосуточно",
   "map": "https://yandex.ru/maps/org/tatarskaya_banya_kunak_munchasy/35362504709/",
   "features": [
-    "Предварительная запись",
-    "Финская парная"
+    "Парение с пармастером",
+    "Чайная зона",
+    "Купель"
   ],
-  "terms": [],
-  "logo": "brand.svg",
+  "terms": [
+    "В сохранённой карте указан диапазон стоимости часа: 9000–19000 ₽. Действующая ставка для конкретного варианта и времени уточняется при запросе."
+  ],
+  "official": "https://usadba-kunak.ru/obekty/tatarskaya-banya-kunak-munchasy/",
+  "phone": "+7 (986) 719-97-27",
   "palette": {
-    "coal": "#2e4e3b",
-    "action": "#335842",
-    "action-over": "#243c2d",
-    "selected": "#2f4c3a",
-    "focus": "#335842",
-    "paper": "#faf8f5",
-    "panel": "#f2efe9",
-    "surface": "#fdfcfa",
-    "border": "#d2b3a9",
-    "strong-border": "#687a6a",
-    "inverted": "#fcfaf6",
-    "light-action": "#fbfaf7"
+    "coal": "#2b3e27",
+    "action": "#3d6035",
+    "action-over": "#2f4729",
+    "selected": "#3b5c33",
+    "focus": "#3f6437",
+    "paper": "#f0f0e7",
+    "panel": "#e2e3d7",
+    "surface": "#f9f8f2",
+    "border": "#d4d9ca",
+    "strong-border": "#536c49",
+    "inverted": "#fefefe",
+    "light-action": "#e5e6d6"
   },
-  "official": "https://usadba-kunak.ru/obekty/tatarskaya-banya-kunak-munchasy/"
+  "logo": "verified-source-mark",
+  "gallery": [
+    {
+      "src": "/client-art/r2-993-kunak-munchasy/photo-1.webp",
+      "title": "Фото из материалов компании"
+    },
+    {
+      "src": "/client-art/r2-993-kunak-munchasy/photo-2.webp",
+      "title": "Фото из материалов компании"
+    },
+    {
+      "src": "/client-art/r2-993-kunak-munchasy/photo-3.webp",
+      "title": "Фото из материалов компании"
+    }
+  ],
+  "heroIllustration": "/variant-art/v1/indoor-sauna.webp"
 }

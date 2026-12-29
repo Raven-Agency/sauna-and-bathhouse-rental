@@ -2,33 +2,52 @@
   "key": "997 — Аквазона",
   "brand": "Аквазона",
   "branch": "Казань, Степана Халтурина, 16А",
-  "lead": "В отделении на Степана Халтурина можно арендовать зал с финской сауной.",
-  "ask": "Как забронировать зал на Степана Халтурина и что входит в аренду?",
-  "direction": "Зал сауны для компании",
+  "lead": "В отделении «Аквазона» на Халтурина можно провести время с компанией. Уточните доступный зал, состав гостей и условия аренды.",
+  "ask": "Какой зал в отделении на Халтурина доступен на выбранное время?",
+  "direction": "Финская парная и бассейн",
   "offers": [
     "Финская сауна на Халтурина"
   ],
   "unit": "hour",
-  "slug": "vd95cfde47abb98",
-  "hours": null,
+  "slug": "r2-997-akvazona",
+  "hours": "Круглосуточно",
   "map": "https://yandex.ru/maps/org/akvazona/229989489416/",
   "features": [
-    "Финская парная"
+    "Финская парная",
+    "Бассейн"
   ],
-  "terms": [],
-  "logo": "brand.svg",
+  "terms": [
+    "В сохранённой карте указан диапазон стоимости часа: 2000–3000 ₽. Действующая ставка для конкретного варианта и времени уточняется при запросе."
+  ],
+  "phone": "+7 (987) 225-40-10",
   "palette": {
-    "coal": "#101d36",
-    "action": "#101f3c",
-    "action-over": "#0d182a",
-    "selected": "#152136",
-    "focus": "#101f3c",
-    "paper": "#f3f6fa",
-    "panel": "#e8ecf1",
-    "surface": "#f9fbfd",
-    "border": "#d0d1d0",
-    "strong-border": "#545a66",
-    "inverted": "#fcfaf6",
-    "light-action": "#f6f8fb"
-  }
+    "coal": "#152635",
+    "action": "#143450",
+    "action-over": "#12283c",
+    "selected": "#14324c",
+    "focus": "#143553",
+    "paper": "#edede9",
+    "panel": "#ddddda",
+    "surface": "#f7f6f3",
+    "border": "#caced0",
+    "strong-border": "#354a5d",
+    "inverted": "#fefefe",
+    "light-action": "#e0e0da"
+  },
+  "logo": "verified-source-mark",
+  "gallery": [
+    {
+      "src": "/client-art/r2-997-akvazona/photo-1.webp",
+      "title": "Фото из материалов компании"
+    },
+    {
+      "src": "/client-art/r2-997-akvazona/photo-2.webp",
+      "title": "Фото из материалов компании"
+    },
+    {
+      "src": "/client-art/r2-997-akvazona/photo-3.webp",
+      "title": "Фото из материалов компании"
+    }
+  ],
+  "heroIllustration": "/variant-art/v1/indoor-sauna.webp"
 }

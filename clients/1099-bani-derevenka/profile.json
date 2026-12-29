@@ -1,14 +1,14 @@
 {
   "brand": "Бани Деревенька",
   "branch": "Казань, ул. Островского, 16/3",
-  "direction": "Места за банным столом",
+  "direction": "Отдых за банным столом",
   "offers": [
     "Места за общим столом",
     "Отдельный стол без подсадки"
   ],
   "unit": "hour",
-  "lead": "Для визита на Островского бронируют места за столом. Можно запросить стол целиком без подсадки: это не аренда всей парной.",
-  "ask": "Есть ли места на выбранный сеанс и сколько мест оплачивается при отдельном столе?",
+  "lead": "На Островского бронируют места за общим столом или целый стол для своей компании без подсадки. Сравните эти два варианта и укажите количество гостей.",
+  "ask": "Сколько мест доступно на выбранном сеансе и как рассчитан отдельный стол?",
   "features": [
     "Общие столы",
     "Стол без подсадки",
@@ -18,9 +18,40 @@
     "При обычном бронировании за стол могут подсадить других гостей. Для стола целиком оператор указывает предоплату за все места. Ничего оплачивать в демо не нужно."
   ],
   "key": "1099-bani-derevenka",
-  "slug": "va97135b9133eb0",
+  "slug": "r2-1099-bani-derevenka",
   "hours": null,
   "map": "https://2gis.ru/kazan/firm/70000001035259516",
   "format": "table",
-  "official": "https://bani-derevenka.ru/booking"
+  "official": "https://bani-derevenka.ru/booking",
+  "phone": "+7 (843) 203-25-80",
+  "palette": {
+    "coal": "#401f23",
+    "action": "#65272f",
+    "action-over": "#4b1f25",
+    "selected": "#60262d",
+    "focus": "#6a2730",
+    "paper": "#f3ece7",
+    "panel": "#e7dbd6",
+    "surface": "#faf6f2",
+    "border": "#decbc8",
+    "strong-border": "#714144",
+    "inverted": "#fefefe",
+    "light-action": "#ebded5"
+  },
+  "logo": "verified-source-mark",
+  "gallery": [
+    {
+      "src": "/client-art/r2-1099-bani-derevenka/photo-1.webp",
+      "title": "Фото из материалов компании"
+    },
+    {
+      "src": "/client-art/r2-1099-bani-derevenka/photo-2.webp",
+      "title": "Фото из материалов компании"
+    },
+    {
+      "src": "/client-art/r2-1099-bani-derevenka/photo-3.webp",
+      "title": "Фото из материалов компании"
+    }
+  ],
+  "heroIllustration": "/variant-art/v1/sauna-interior.webp"
 }
